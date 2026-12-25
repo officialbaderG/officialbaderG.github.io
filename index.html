@@ -3006,7 +3006,7 @@ const sxPyr=(l,a)=>{const m=PYRI[l];return '<div class="pyr pt'+m[0]+'"><b>'+pyr
 function sxOpen(k,edit){const b=SXK[k];if(!b)return;NAV.modal(k);SXCUR=k;SXEDIT=!!edit;const s=b.sx,sm=b.season==='Summer';
  const also=ALL.filter(x=>x!==b&&x.brand===b.brand);const near=ALL.filter(x=>x!==b).map(x=>({b:x,sim:sxSim(b,x)})).sort((p,q)=>q.sim-p.sim).slice(0,5);
  const fc=(g,l,v)=>'<button data-kg="'+g+'"><small>'+l+'</small><b>'+v+'</b></button>',facts=fc('sea:'+SEA.key(b.lv),'Season',SEA.ic(b.lv)+SEA.NM[b.lv])+fc('cab:'+b.h+'.'+b.ix,'Category '+b.h,esc(b.hn))+fc('tier:'+b.tier,'Type','<i class="t-'+b.tier+'"></i>'+TN[b.tier])+(b.rank?fc('tops:'+b.season[0]+'/'+b.k,b.season+' Top 10','Number '+b.rank):'')+(b.ov?fc('tops:Overall/'+b.k,'Overall Top 10','Number '+b.ov):''),
-  note=b.edited?'<p class="sxok">Your edit</p>':(s.c===3?'<p class="sxok ok" title="Notes confirmed across reviewer sources. Scores follow reviewer consensus.">Notes checked</p>':'')+(b.thin?'<p class="sxok" title="Fewer than about 40 ratings online, so the scores rest on a small sample">Few reviews online</p>':'');
+  note=b.edited?'<p class="sxok">Your edit</p>':(b.thin?'<p class="sxok" title="Fewer than about 40 ratings online, so the scores rest on a small sample">Few reviews online</p>':'');
  let body;
  if(SXEDIT){body='<div class="sxedit"><p class="sxhelp">Fix anything that looks wrong. Notes are comma separated. Scores run 1 to 10. Saved on this device only.</p>'+
   [['t','Top notes'],['h','Heart notes'],['b','Base notes']].map(f=>'<label>'+f[1]+'<input data-ef="'+f[0]+'" value="'+esc(s[f[0]].join(', '))+'" autocomplete="off"></label>').join('')+
