@@ -1905,6 +1905,8 @@ body:has(.fsheet.on,#sxmodal.on,#lypick.on) .rail{z-index:0}body:has(.fsheet.on,
 #cabk .fnote{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 18px;min-height:44px;margin:6px 0 0;font-size:14.5px;color:#b9a585}#cabk .fnote b{color:#ffe9c6;font-weight:600}
 .door .dots i{transition:opacity .2s}.door .dots i.off{opacity:.16;box-shadow:none}
 .door.door{background:radial-gradient(75% 42% at 50% 43%,rgba(255,176,98,.13),transparent 100%),linear-gradient(180deg,rgba(38,18,10,.34),rgba(14,7,4,.5))}.door.door px-r{filter:drop-shadow(0 7px 6px rgba(0,0,0,.72))}.door.hit{border-color:rgba(240,169,90,.75);box-shadow:0 8px 18px rgba(0,0,0,.3)}
+.askb{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.wxl{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 7px;width:max-content;max-width:100%;margin:2px 0 14px;min-height:40px;padding:0;font:500 15px var(--sans);color:#cdb698;text-align:left}.wxl:empty{display:none}.wxl b{font:500 21px var(--serif);color:#ffe9c6}.wxl span{margin-left:7px;color:#f0b56c;text-decoration:underline;text-decoration-color:rgba(240,181,108,.45);text-underline-offset:4px}
+.wxs{margin:8px 0 10px;font-size:14.5px;line-height:1.5;color:#b9a585}.wxs b{color:#f0c98f;font-weight:600}
 #dock .tray{padding:12px;gap:10px;border-color:rgba(240,169,90,.45);max-height:72vh}
 .trb.trb{gap:6px}.trn.trn{display:flex;align-items:center;gap:10px;flex:1;min-width:0}.trn>span{display:grid;min-width:0}.trn px-s{flex:none}.picking .trn.trn px-s{display:inline-flex}.picking .trn.trn{padding-left:6px}
 .trcl{flex:none;min-height:44px;padding:0 10px;color:#f0b56c;font:600 14px var(--sans);text-decoration:underline;text-decoration-color:rgba(240,181,108,.45);text-underline-offset:4px}
@@ -2069,6 +2071,7 @@ body:has(.fsheet.on,#sxmodal.on,#lypick.on) .rail{z-index:0}body:has(.fsheet.on,
 <section class="view" id="v-ask">
 <div class="sec"><span class="d">&#9670;</span><h2>Ask</h2></div>
 <p class="lede">Ask anything about your bottles, then keep the conversation going.</p>
+<button class="wxl" id="wxl" aria-label="Weather in Manama"></button>
 <div class="con" data-con="ask"><div class="qrow"><div class="fq"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg><input id="akq" type="text" placeholder="Ask anything" autocomplete="off" enterkeyhint="send" aria-label="Ask a question"><button class="qclr" id="akqclr" aria-label="Clear this box"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><button class="cgo" id="akgo" aria-label="Ask"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5.5l6.5 6.5-6.5 6.5"/></svg></button></div><div class="conc"><button class="clrall" id="aknew" style="display:none">New question</button></div></div>
 <div class="fbar akidle"><div class="helpr"><button class="hlp on" data-hlp="ak-ex" aria-expanded="true">Examples</button><button class="hlp" data-hlp="akb" aria-expanded="false">Build a question</button></div>
 <div class="helpp akex" id="ak-ex"><div class="seg2 sm" id="akit"></div><div class="chips wr" id="akid"></div></div>
@@ -5089,7 +5092,7 @@ const SP=(()=>{
   [/\b(?:louder|stronger|more projection) than ([a-z0-9& ]+?)(?=$|[,;.?]| and| but| for| in)/,'Pmin',1,1],[/\b(?:lasts? longer|longer lasting|more longevity) than ([a-z0-9& ]+?)(?=$|[,;.?]| and| but| for| in)/,'Lmin',1,1],
   [/\bless sweet than ([a-z0-9& ]+?)(?=$|[,;.?]| and| but| for| in)/,'SWmax',-1,1],[/\bsweeter than ([a-z0-9& ]+?)(?=$|[,;.?]| and| but| for| in)/,'SWmin',1,1],[/\bfresher than ([a-z0-9& ]+?)(?=$|[,;.?]| and| but| for| in)/,'FRmin',1,1]];
  const MI={P:0,L:1,SW:4,FR:5};
- function rewrite(raw){let s=prep(raw);const F={limit:[],xk:[],rng:{}},notes=[];
+ function rewrite(raw){if(typeof WX!=='undefined'&&cur!=='ask')raw=WX.sub(raw);let s=prep(raw);const F={limit:[],xk:[],rng:{}},notes=[];
   /* named comparisons, only when the sentence is a search (one bottle named as the yardstick) */
   CMPS.forEach(([r,k,d,g])=>{const m=r.exec(s);if(!m)return;const t=m[m.length-1].trim(),b=res(t);if(!b)return;const dim=k.replace(/max|min/,''),v=b.sx.m[MI[dim]]+d;
    F.rng[dim]=F.rng[dim]||{};F.rng[dim][/max$/.test(k)?'max':'min']=v;F.xk.push(b.k);notes.push(k);s=s.replace(m[0],' , ')});
@@ -5681,8 +5684,7 @@ function lineDefault(label,keys){const n=norm(label||'');const nm=LINEDEF[n];if(
 const spr=n=>n+(n===1?' spray':' sprays');
 const ASK=(()=>{const WXK='vault_wx';let wx=null,wxBusy=false;
  try{wx=JSON.parse(localStorage.getItem(WXK)||'null')}catch(e){}
- function weather(cb){const fresh=wx&&Date.now()-wx.t<30*60e3;if(fresh){cb&&cb(wx);return}if(wxBusy)return;wxBusy=true;
-  fetch('https://api.open-meteo.com/v1/forecast?latitude=26.22&longitude=50.59&current=temperature_2m,apparent_temperature,relative_humidity_2m,is_day&timezone=Asia%2FBahrain').then(r=>r.json()).then(j=>{const c=j.current||{};wx={t:Date.now(),temp:Math.round(c.temperature_2m),feel:Math.round(c.apparent_temperature),hum:Math.round(c.relative_humidity_2m),day:c.is_day};try{localStorage.setItem(WXK,JSON.stringify(wx))}catch(e){}wxBusy=false;cb&&cb(wx)}).catch(()=>{wxBusy=false;cb&&cb(null)})}
+ function weather(cb){const n=WX.now();if(n){wx=n;cb&&cb(n);return}WX.load(()=>{const m=WX.now();if(m){wx=m;cb&&cb(m)}})}
  const R={compare:/\b(basically|same as|similar|vs|v|versus|compare|compared|difference|diff|better|walla|willa|ayhum|afdal|which (one|is))\b/,strong:/\b(stronger|strongest|louder|loudest|projects?|projection|beast|agwa|aqwa|a9wa|sillage)\b/,
   long:/\b(last|lasts|lasting|longevity|longest|how long|hours|yidoom|ydoom|shkthar|survive)\b/,wear:/\b(can i wear|could i wear|should i wear|what (should|to|do) i wear|what to wear|ok (in|for|at)|too (hot|heavy|sweet|loud) (for|in)|wearable|agdar albas|aqdar albas|shno albas|shnu albas|wear (it|this|khamrah|today|tonight))\b/,
   spray:/\b(how many sprays|how much (to|should i) spray|sprays? (of|for)|where (do|should|to) i spray|where to spray|kam bakha|bakhat?|clothes or skin|skin or clothes)\b/,
@@ -5865,7 +5867,7 @@ const ASK=(()=>{const WXK='vault_wx';let wx=null,wxBusy=false;
   if(x=t.closest('[data-asksim]')){const k=x.dataset.asksim;goView('fragrances',()=>{sxReset();SS.ref=k;sxRender();FLOW.land('fragrances')});return true}
   if(x=t.closest('[data-askswap]')){if(cur==='ask'){ASKP.swap(x.dataset.askswap,x.dataset.askto);return true}const i=$('#sq');i.value=i.value.replace(new RegExp(x.dataset.askswap.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i'),x.dataset.askto);i.dispatchEvent(new Event('input',{bubbles:true}));return true}
   return false}
- return{pairKit:{partnersCard:partnersCard,lyC:lyC,pairRD:pairRD,feat:feat,whyGood:whyGood,whyBad:whyBad},answer:answer,click:click,weather:weather,intent:intent,ents:ents}})();
+ return{pairKit:{partnersCard:partnersCard,lyC:lyC,pairRD:pairRD,feat:feat,whyGood:whyGood,whyBad:whyBad},answer:answer,click:click,sprays:sprays,zones:zones,weather:weather,intent:intent,ents:ents}})();
 
 /* ============ Facets: the different ways one note can come across, from Bader's own list of 50 notes plus the review language ============ */
 const FACET={
@@ -7452,7 +7454,7 @@ function goView(v,fn){if(cur===v&&!dr.classList.contains('on')){fn();return}addE
 /* where does this sentence belong */
 const ROUTE=(()=>{
  const QW=/^(how|what|whats|which|who|whos|is|are|does|do|will|would|can|could|should|why|when|where|if|did|has|have|shlon|shlonha|shno|shnu|wesh|ayhum|kam|mino|tell me|describe|explain|best|better|whats)\b/;
- function go(raw){const t=String(raw||'').trim(),n=norm(t);if(!n)return null;if(OCC.exact(t))return{v:'occ'};if(CATQ.has(t)||SEA.ask(t))return{v:'ask'};let F=null;try{F=FR.parse(t)}catch(e){}
+ function go(raw){const t=String(raw||'').trim(),n=norm(t);if(!n)return null;if(OCC.exact(t))return{v:'occ'};if(WX.is(t))return{v:'ask'};if(CATQ.has(t)||SEA.ask(t))return{v:'ask'};let F=null;try{F=FR.parse(t)}catch(e){}
   try{const pq=FR.partnerQ(t);if(pq&&(pq.c.length>=2))return{v:'ask'}}catch(e){}
   const nb=F?F.opts.reduce((s,o)=>s+(o.solo?1:2),0)+F.amb.length:0,q=/\?/.test(t)||QW.test(n)||/\b(shlon|ayhum|afdal|a7san|or solo|smells? like|remind\w* (me )?of|difference|come across)\b/.test(n);
   const ly=/\b(layer|layers|layering|layered|combo|combos|combination|on top|base for|pair with|goes with|stack|under|over|tops?|bases?)\b/.test(n),real=F?F.asp.filter(a=>a.type==='n'||a.type==='a'||(a.type==='m'&&!/^(heat|safe)$/.test(a.key))).length:0;
@@ -7490,8 +7492,8 @@ const ASKP=(()=>{const KEY='vault_ask';let TH=[],ready=false;try{TH=JSON.parse(l
   return q}
  /* "does X work for the office": work is the verb there, not the place */
  const verb=t=>String(t).replace(/^\s*(does|would|will|do)\s+(?!i\b|you\b|we\b)(.+?)\s+works?\s+(?=(for|in|on|at|as)\b)/i,(m,a,b)=>(a.toLowerCase()==='do'?'are ':'is ')+b+' good ');
- function reply(x){const e0=x.e;x.e=verb(e0);try{return reply0(x)}finally{x.e=e0}}
- function reply0(x){let h='';try{h=BR.ask(x.q||x.e)||ASKZ.quick(x.q||x.e)||ASKZ.quick(x.e)||ASK.answer(x.e,null,SMART.get(SP.rewrite(x.e).sem||x.e))||''}catch(e){console.warn('ASKP',e)}
+ function reply(x){const e0=x.e,q0=x.q;x.e=verb(e0);let tm=0;if(WX.has(x.e)&&!WX.ask(x.e)){tm=1;x.e=x.q=WX.sub(x.e)}try{const h=reply0(x);return tm&&!x.miss?(x.h=WX.tag(h,e0)):h}finally{x.e=e0;x.q=q0}}
+ function reply0(x){let h='';try{h=WX.ask(x.e)||BR.ask(x.q||x.e)||ASKZ.quick(x.q||x.e)||ASKZ.quick(x.e)||ASK.answer(x.e,null,SMART.get(SP.rewrite(x.e).sem||x.e))||''}catch(e){console.warn('ASKP',e)}
   try{const F=FR.parse(x.e);x.F=F;x.list=(AX.list()&&AX.answer(x.e))?AX.list().slice():F.opts.map(o=>o.solo||o.base)}catch(e){x.list=[]}
   const ks=[...h.matchAll(/data-askopen="([^"]+)"/g)].map(m=>m[1]);if(!x.list.length)x.list=[...new Set(ks)].slice(0,5);
   if(!h&&x.F&&x.F.opts.length===1&&x.F.opts[0].solo&&!x.F.amb.length&&(!x.F.asp.length||/^(tell me|describe|explain|whats|what is|what about|thoughts)\b/.test(norm(x.e))))h=ASK.answer('what does '+SXK[x.F.opts[0].solo].name+' smell like',null,null)||'';if(!h&&x.F&&x.F.opts.length===1&&!x.F.opts[0].solo&&!x.F.asp.length)h=ASK.answer('how does '+optT(x.F.opts[0])+' smell',null,null)||'';
@@ -7748,6 +7750,90 @@ const BR=(()=>{
  document.addEventListener('change',e=>{const t=e.target;if(t.matches('[data-brs]')){const k=t.dataset.brs;S[k]=t.value;S.miss='';if(k==='sort')S.asc=0;return home()}if(t.matches('[data-brvs]')&&t.value){ONE.q='';go(t.dataset.brvs+'~'+t.value)}});
  document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(e.target.id==='brq'){e.preventDefault();run(e.target.value)}else if(e.target.matches&&e.target.matches('.brw'))e.target.click()});
  return{enter:enter,run:run,ask:ask,parse:parse,reset:reset,go:go,all:all,slug:slug,map:()=>{lay='map';home()},state:()=>S,name:h=>{const p=String(h).split('/')[1];return p?p.split('~').map(by).filter(Boolean).map(d=>d.n).join(' and '):''}}})();
+
+/* ============ Weather: what Manama is really like now, tonight and tomorrow, and what that means for each bottle ============
+   Two free services, the second only when the first does not answer. With neither, a normal day of this month, and it says so. */
+const WX=(()=>{
+ const K='vault_wx2',LA=26.22,LO=50.59,H1=36e5,HI=[20,22,25,30,34,36,38,38,37,34,28,23],LW=[14,14,17,21,26,29,30,31,29,25,21,16],MO='January,February,March,April,May,June,July,August,September,October,November,December'.split(',');
+ let D=null,busy=0,bad=0,Qc=[],off=0,lastQ='';try{D=JSON.parse(localStorage.getItem(K)||'null')}catch(e){}
+ const r0=Math.round,bh=t=>new Date(t+3*H1),hr=t=>bh(t).getUTCHours(),day0=t=>Math.floor((t+3*H1)/864e5)*864e5-3*H1;
+ const feel=(T,h,w)=>T+.33*(h/100*6.105*Math.exp(17.27*T/(237.7+T)))-.7*w-4;
+ const get=(u,ms)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);return fetch(u,{signal:c.signal}).then(r=>{if(!r.ok)throw 0;return r.json()}).finally(()=>clearTimeout(t))};
+ const A=()=>get('https://api.open-meteo.com/v1/forecast?latitude='+LA+'&longitude='+LO+'&hourly=temperature_2m,apparent_temperature,relative_humidity_2m,precipitation_probability&forecast_days=3&timezone=Asia%2FBahrain',7000).then(j=>{const h=j.hourly,o=h.time.map((t,i)=>({t:Date.parse(t+':00+03:00'),T:h.temperature_2m[i],f:h.apparent_temperature[i],h:h.relative_humidity_2m[i],r:(h.precipitation_probability||[])[i]>=50?1:0})).filter(x=>typeof x.T==='number'&&typeof x.f==='number');if(o.length<12)throw 0;return o});
+ const B=()=>get('https://api.met.no/weatherapi/locationforecast/2.0/compact?lat='+LA+'&lon='+LO,9000).then(j=>{const o=j.properties.timeseries.slice(0,60).map(x=>{const d=x.data.instant.details,n=x.data.next_1_hours;return{t:Date.parse(x.time),T:d.air_temperature,f:feel(d.air_temperature,d.relative_humidity,d.wind_speed),h:d.relative_humidity,r:n&&n.details&&n.details.precipitation_amount>.2?1:0}});if(o.length<12)throw 0;return o});
+ function load(cb){if(D&&Date.now()-D.t<30*6e4){cb&&cb();return}if(bad&&Date.now()-bad<9e4)return;if(cb)Qc.push(cb);if(busy)return;busy=1;A().catch(B).then(o=>{D={t:Date.now(),H:o};try{localStorage.setItem(K,JSON.stringify(D))}catch(e){}bad=0}).catch(()=>{bad=Date.now()}).then(()=>{busy=0;line();if(typeof ASKP!=='undefined'){const x=ASKP.thread()[0];if(cur==='ask'&&D&&x&&x.open&&/class="wxs norm"/.test(x.h||''))ASKP.refresh()}Qc.splice(0).forEach(f=>f())})}
+ const TIME=/\b(today|tonight|tonite|to night|right now|now|tomorrow|tmrw|tmw|tmrrw|2day|2nite|this (?:morning|afternoon|evening|night)|at the moment|currently)\b/,TG=new RegExp(TIME.source,'g');
+ /* the hours he means */
+ function per(n){const now=Date.now(),d=day0(now),h=hr(now),R=(a,b,l,ng)=>({a:a,b:b,l:l,ng:ng});const nt=/\b(night|tonight|tonite|to night|2nite|evening|dinner)\b/.test(n);
+  if(/\b(tomorrow|tmrw|tmw|tmrrw)\b/.test(n)){const e=d+24*H1;return nt?R(e+19*H1,e+24*H1,'tomorrow night',1):R(e+9*H1,e+18*H1,'tomorrow',0)}
+  if(nt)return h<4?R(now,d+5*H1,'tonight',1):R(Math.max(now,d+19*H1),d+25*H1,'tonight',1);
+  if(/\bafternoon\b/.test(n)&&h<17)return R(Math.max(now,d+12*H1),d+17*H1,'this afternoon',0);if(/\bmorning\b/.test(n)&&h<11)return R(Math.max(now,d+7*H1),d+11*H1,'this morning',0);
+  if(/\b(now|at the moment|currently)\b/.test(n))return R(now,now+1.5*H1,'right now',h>=18||h<5?1:0);
+  return h>=17?R(now,d+24*H1,'this evening',1):R(Math.max(now,d+9*H1),d+18*H1,'today',0)}
+ function at(p){const L=D&&Date.now()-D.t<40*H1?D.H.filter(x=>x.t>=p.a-H1*.75&&x.t<=p.b):[];if(L.length){const m=k=>L.reduce((a,x)=>a+x[k],0)/L.length;return{lo:r0(Math.min(...L.map(x=>x.T))),hi:r0(Math.max(...L.map(x=>x.T))),f:m('f'),h:r0(m('h')),r:L.some(x=>x.r),live:1}}const i=bh(p.a).getUTCMonth(),lo=p.ng?LW[i]:LW[i]+3,hi=p.ng?LW[i]+4:HI[i];return{lo:lo,hi:hi,f:(lo+hi)/2+(i>4&&i<9?4:0),h:0,r:false,live:0,m:MO[i]}}
+ const deg=w=>(w.lo===w.hi?w.lo:w.lo+' to '+w.hi)+' degrees',cap1=t=>t.charAt(0).toUpperCase()+t.slice(1),clock=t=>{const d=bh(t);return String(d.getUTCHours()).padStart(2,'0')+':'+String(d.getUTCMinutes()).padStart(2,'0')};
+ const say=(p,w)=>w.live?'<p class="wxs"><b>'+cap1(p.l)+' in Manama</b> '+deg(w)+', feels like '+r0(w.f)+(w.h?', humidity '+w.h+' percent':'')+(w.r?', rain likely':'')+'.'+(Date.now()-D.t>3*H1?' Forecast from '+clock(D.t)+'.':'')+'</p>':'<p class="wxs norm"><b>No live reading right now</b>, so this goes by a normal '+w.m+' '+(p.ng?'night':'day')+' in Manama, '+deg(w)+'.</p>';
+ /* how well a bottle suits a temperature: its season votes, weighed by how warm it really is, then its heat fit when it is hot */
+ const DV={S:[85,100,55,25],MS:[95,95,80,45],A:[90,75,95,78],MW:[75,45,95,95],W:[55,25,95,100]},PT=[[16,[0,0,.15,.85]],[20,[.1,0,.4,.5]],[24,[.4,.05,.5,.05]],[28,[.5,.35,.15,0]],[32,[.15,.8,.05,0]],[36,[0,1,0,0]]];
+ const wt=T=>{if(T<=16)return PT[0][1];for(let i=1;i<PT.length;i++)if(T<=PT[i][0]){const a=PT[i-1],b=PT[i],k=(T-a[0])/(b[0]-a[0]);return a[1].map((v,j)=>v+(b[1][j]-v)*k)}return PT[5][1]};
+ function sea(b,T){const v=(SEA.D[b.k]||[])[1],d=DV[b.lv]||DV.A,w=wt(T);let s=0;for(let i=0;i<4;i++)s+=w[i]*(v&&typeof v[i]==='number'?v[i]:d[i]);const k=Math.max(0,Math.min(1,(T-28)/4))*.45;return s*(1-k)+(b.sx.hx||5)*10*k}
+ const occV=(b,sk,g,x)=>{let f;const R=OCC.all(sk,g,x);f=R.in.find(z=>z.b===b);if(f)return f.v;f=R.out.find(z=>z.b===b);return f?f.v*.7:35};
+ function score(b,p,w,oc){const sk=w.f>=27?'S':'W',s=sea(b,w.f),o=oc?occV(b,sk,oc.g,oc.x):occV(b,sk,p.ng?'night':'day');return{b:b,s:s,o:o,v:Math.max(1,Math.min(99,r0(s*.55+o*.45+(b.rank||b.ov?3:0))))}}
+ const mood=T=>T>=31?'hot':T>=25?'warm':T>=21?'mild':'cool';
+ const lite=b=>b.sx.m[5]>=7&&b.sx.m[4]<=4;
+ function verdict(b,w,s){const m=mood(w.f);if(s>=66)return['yes',{hot:'It is built for this heat.',warm:'Warm air like this suits it.',mild:'Mild weather like this suits it.',cool:'Cool air like this suits it.'}[m]];
+  if(s>=42)return['care',m==='hot'?'It gets heavy in this heat. Go light, and keep it for indoors or after sunset.':m==='warm'?'It would rather have cooler air, so go light.':lite(b)||/S/.test(b.lv)?'It is made for warmer weather, so it will feel thinner and fade sooner.':'It works, but this is not its best weather.'];
+  return['no',m==='hot'||m==='warm'?'Too heavy for this weather. Save it for a cooler day.':'It needs heat to open up. In this air it goes quiet.']}
+ const card=(k,t,b,a)=>'<div class="askc"><div class="askh"><span class="askk">'+k+'</span><h3>'+t+'</h3></div>'+b+(a?'<div class="askb">'+a+'</div>':'')+'</div>';
+ const nm=b=>esc(lyShort(b));
+ const list=(L,p,w)=>'<ol class="askol">'+L.map(x=>'<li><button class="lnk" data-askopen="'+x.b.k+'">'+nm(x.b)+'</button><small>'+esc(x.b.pf?x.b.pf.E:x.b.sum||'')+'</small><b>'+x.v+'</b></li>').join('')+'</ol>';
+ const cmp2=L=>L.length>1?'<button class="lyb" data-askcmp="'+L[0].b.k+'~'+L[1].b.k+'~everyday">Compare the top two</button>':'';
+ const names=raw=>{try{const o=[];FR.link(SP.prep(raw)).m.filter(x=>x.kind==='bottle').forEach(x=>{const k=x.keys.filter(z=>SXK[z]);if(k.length)o.push(k)});return o}catch(e){return []}};
+ const WQ=/\b(weather|temperature|forecast)\b|\bhow (?:hot|cold|warm|cool|humid) is it\b|\b(?:is|will) it (?:be |get |going to be |gonna be )?(?:too |very |really |that )?(?:hot|cold|warm|cool|chilly|humid|rain\w*)\b/,WEAR=/\b(wear|wearing|put on|spray on|pick|choose|go with|good|ok|okay|fine|suit\w*|for|something|anything|which|what|better|best|or|vs|too)\b/;
+ const LAYER=/\b(layer\w*|combos?|stack\w*|on top|over|mix\w*|combine\w*|pair\w*|underneath|bases?|best top|top for|tops)\b/,ASP=/\b(last\w*|longevity|long|projects?|projection|sillage|loud\w*|strong\w*|compliments?|sweet(?:er|est)|fresh(?:er|est)|similar|difference|smell\w* like|price|cheap\w*|value|sprays?|notes?|when)\b/,SEAW=/\b(summer|winter|spring|autumn|january|february|march|april|may|june|july|august|september|october|november|december|\d\d ?(?:c|degrees?))\b/;
+ const bare=n=>/^(?:so |ok |hey |please )*(?:what|which|wht) (?:one |fragrance |perfume |scent |cologne |bottle )?(?:should|do|can|could|shall|to|would) (?:i |you suggest i |we )?(?:wear|put on|spray)(?: for me)?$/.test(n);
+ function is(raw){const n=norm(raw);return !LAYER.test(n)&&(WQ.test(n)||bare(n)||TIME.test(n)&&(WEAR.test(n)||n.split(' ').length<4))}
+ function occ(n){let o=null;try{const t=n.replace(TG,' ').replace(/\b(can|could|should|wear|heat|hot|cold|weather|cool|warm|outside)\b/g,' ');const P=OCC.parse(t);const g=P&&(P.g||P.best&&P.best.g),x=P&&(P.x||P.best&&P.best.x);if(g){const id=g.id||g,xi=x?(x.id||x):'',T=OCC.T.find(z=>z.id===id);if(T&&!/^(heat|cold|notice)$/.test(id))o={g:id,x:xi,p:P.p,n:(xi&&(T.subs.find(z=>z.id===xi)||{}).n||T.n).toLowerCase()}}}catch(e){}return o}
+ function one(b,p,w,oc,more){const S=score(b,p,w,oc),v=verdict(b,w,S.s);let V=v[0],line=v[1];if(oc){if(S.o<50){V=V==='no'?'no':'care';line+=' For '+oc.n+' you own better, it fits '+r0(S.o)+' of 100.'}else line+=' It also fits '+oc.n+', '+r0(S.o)+' of 100.'}
+  const hot=w.f>=33,n=ASK.sprays(b,hot),z=ASK.zones(b,hot).slice(0,n);let alt='';if(V!=='yes'){const sb=CMP.solo(b),a=ALL.filter(x=>x!==b).map(x=>({x:x,s:score(x,p,w,oc)})).filter(q=>q.s.s>=72&&(!oc||q.s.o>=60)).sort((q,r)=>r.s.v+.5*CMP.sim(sb,CMP.solo(r.x)).s-q.s.v-.5*CMP.sim(sb,CMP.solo(q.x)).s)[0];if(a)alt=a.x}
+  return card('Can you wear it '+p.l,'<i class="askv '+V+'">'+({yes:'Yes',care:'With care',no:'Better not'}[V])+'</i> '+nm(b),(more||'')+say(p,w)+'<p class="askl">'+esc(line)+'</p><div class="askg"><span>Suits this weather</span><s><i style="width:'+r0(S.s)+'%"></i></s><b>'+r0(S.s)+'</b></div><p class="askd">'+n+(n===1?' spray':' sprays')+' on '+esc(z.join(', '))+'.</p>'+(alt?'<p class="askd">Closest in feel that suits it better: <b>'+nm(alt)+'</b>.</p>':''),'<button class="lyb" data-askopen="'+b.k+'">Open profile</button>'+(alt?'<button class="lyb" data-askcmp="'+b.k+'~'+alt.k+'~everyday">Compare with '+nm(alt)+'</button>':'')+'<button class="lyb" data-toask="what should i wear '+(p.l==='this evening'?'tonight':p.l==='right now'?'now':p.l)+'">Best picks instead</button>')}
+ /* 'what about tomorrow' keeps the bottle, 'and hawas ice' keeps the moment */
+ let CV=null;const RES={};
+ function ask(raw){if(RES[raw]&&CV&&CV.of===raw)return ask0(RES[raw]);const n=norm(raw),m=/^(?:(?:and|ok|so|but|then) )*(?:(?:what|how) about |and |is |for )?(?:for |on |in )?(.+)$/.exec(n);if(CV&&CV.raw!==raw&&Date.now()-CV.t<24e5&&/^(?:and|ok|so|but|then|what about|how about|for|tomorrow|tonight|today|now)\b/.test(n)&&n.split(' ').length<8&&!/\b(wear|pick|spray)\b/.test(n)){const b=names(raw).length,t=TIME.test(n),pb=names(CV.raw).length,pt=(new RegExp(TIME.source+'(?: (?:night|evening|morning|afternoon))?').exec(norm(CV.raw))||['today'])[0];let q='';if(t&&!b&&pb)q=CV.raw.replace(/[?.!]+$/,'').replace(new RegExp(TIME.source+'(?: (?:night|evening|morning|afternoon))?','gi'),' ').replace(/\s+/g,' ').trim()+' '+m[1];else if(b&&!t&&!ASP.test(n)&&!LAYER.test(n))q='can i wear '+m[1]+' '+pt;if(q){const h=ask0(q);if(h){RES[raw]=q;CV={raw:q,t:Date.now(),of:raw};return h}}}const h=ask0(raw);if(h&&(!CV||CV.of!==raw))CV={raw:raw,t:Date.now(),of:raw};return h}
+ function ask0(raw){const n=norm(raw).replace(/\s+/g,' ').trim(),w0=TIME.test(n),N=names(raw);if(LAYER.test(n)||/\bdid i\b/.test(n))return '';
+  const plain=!w0&&N.length===1&&/^(?:so |ok |and )*(?:can|could|should|shall|may) i (?:wear|put on|spray|use) /.test(n)&&!SEAW.test(n)&&!/\b(for|to|at|in|on|with|heat|hot weather|cold weather)\b/.test(n.replace(/ put on /,' '));
+  if(!plain&&!is(raw))return '';if(N.length){const nw=new Set(N.flat().flatMap(k=>norm(SXK[k].name).split(' ')));if(ASP.test(n.split(' ').filter(z=>!nw.has(z)).join(' ')))return ''}if(N.length>1&&!w0)return '';if(!w0&&!WQ.test(n)&&!plain&&!bare(n))return '';if(!w0&&WQ.test(n)&&/\b(which|what) (?:of |bottle|fragrance|category|brand)/.test(n)&&!/\bthis weather|the weather\b/.test(n))return '';
+  if(lastQ!==raw){lastQ=raw;off=0}load();const p=per(n),w=at(p),oc=occ(n);
+  const two=N.length===1&&/ (or|vs|versus) /.test(n)?(()=>{const P=n.replace(TG,' ').replace(/^.*\b(?:wear|pick|choose|between|better|use)\b/,' ').split(/ (?:or|vs|versus) /).map(z=>z.trim()),m=P.find(z=>z&&!names(z).length);return m&&m.split(' ').length<5?m.replace(/\b(better|which|is|for|the|to|wear)\b/g,' ').trim():''})():'';
+  const nf=two?'<p class="askl">I could not find \u201c'+esc(two)+'\u201d in your vault, so I can only judge the one you own.</p>':'';if(N.length===1&&N[0].length===1)return one(SXK[N[0][0]],p,w,oc,nf);
+  if(N.length){const ks=[...new Set(N.flat())],L=ks.map(k=>score(SXK[k],p,w,oc)).sort((a,b)=>b.v-a.v),d=L.length>1?L[0].v-L[1].v:9,v=verdict(L[0].b,w,L[0].s);return card('Which one '+p.l,nm(L[0].b)+(d<3?', by a hair':''),say(p,w)+'<p class="askl">'+esc(v[1])+(oc?' Judged for '+oc.n+' too.':'')+'</p>'+list(L.slice(0,8)),cmp2(L))}
+  /* whatever is left is a wish: a type, a brand, a note, a category, a feel */
+  let t=' '+n.replace(TG,' ').replace(/\b(can|could|should|shall|would|i|we|wear|wearing|put|on|my|me|a|an|any|one|of|the|to|for|is|it|good|want|need|give|something|anything|some|what|which|pick|choose|outside|out|day|night|evening|morning|afternoon|fragrance|fragrances|perfume|perfumes|cologne|colognes|scent|scents|bottle|bottles|please|do|best|better|suits?|weather|temperature|forecast|in|this|that|with|will|rain\w*|be|get|too|very|really|how|whats|going|gonna|like|now|and|you|recommend|suggest|great|ok|okay|fine|right|from|collection|go|today|s|am|im|so|hey|vault|if|just|does|works?|humid|spray|use|smell)\b/g,' ').replace(/\s+/g,' ')+' ';
+  let F=ALL,lab=[],miss='';const weatherQ=WQ.test(n)&&!/\bwear|pick|put on|suit/.test(n);
+  if(!weatherQ){if(oc&&oc.g)t=(' '+norm(t)+' ').replace(' '+oc.p+' ',' ').replace(/ (work|office|date|party|wedding) /g,' ');
+   let C=[];if(!oc)try{const R=CATQ.read(raw.toLowerCase().replace(TG,' '));if(R.on)C=R.S.flatMap(z=>z.B||[])}catch(e){}if(!C.length&&!oc&&t.trim()){const h=HS.filter(z=>norm(z.name)===t.trim());if(h.length)C=ALL.filter(b=>b.h===h[0].n)}
+   if(C.length&&C.length<ALL.length){F=C;lab.push([...new Set(C.map(b=>b.hn))].slice(0,2).join(' and '))}
+   else{if(/ top (10|ten) /.test(t+' ')||/\btop (10|ten)\b/.test(n)){F=F.filter(b=>b.rank||b.ov);lab.push('Top 10');t=t.replace(/ top (10|ten) /,' ')}
+    if(/ (heavy|heavier|dark|rich|thick|cozy|cosy|warm|warmer|hot) /.test(t)&&!/ (hot|warm) $/.test('')){F=F.filter(b=>b.sx.m[5]<=4&&b.sx.m[0]>=6);lab.push('warm and heavy');t=t.replace(/ (heavy|heavier|dark|rich|thick|cozy|cosy|warm|warmer|hot)(?= )/g,' ')}
+    if(/ (light|lighter|soft|quiet|subtle) /.test(t)){F=F.filter(b=>b.sx.m[0]<=6);lab.push('light');t=t.replace(/ (light|lighter|soft|quiet|subtle)(?= )/g,' ')}
+    if(/ (gym|workout|training|padel|running|run|football|sports?|match) /.test(t)){F=F.filter(b=>b.sx.m[5]>=7&&b.sx.m[4]<=5);lab.push('fresh');t=t.replace(/ (gym|workout|training|padel|running|run|football|sports?|match)(?= )/g,' ')}
+    const P=BR.parse(t);if(P.type){F=F.filter(b=>b.tier===P.type);lab.push(TN[P.type].toLowerCase())}if(P.brands.length){F=F.filter(b=>P.brands.some(d=>d.n===b.brand));lab.push(P.brands.map(d=>d.n).join(' or '))}if(P.ctry){F=F.filter(b=>b.ctry===P.ctry);lab.push('from '+P.ctry)}if(P.sea){F=F.filter(b=>b.lv==='A'||(P.sea==='Summer'?/S/:/W/).test(b.lv));lab.push(P.sea.toLowerCase()+' friendly')}
+    if(P.word){const q=P.word,hh=F.filter(b=>b.sx.a.includes(q)),g=hh.length>2?hh:F.filter(b=>b.ns.some(z=>(' '+z+' ').includes(' '+q+' '))||b.sx.a.includes(q));if(g.length){F=g;lab.push(q)}}
+    const MF={sw:b=>b.sx.m[4]>=6,fr:b=>b.sx.m[5]>=7,p:b=>P.asc?b.sx.m[0]<=5:b.sx.m[0]>=7.5,c:b=>b.sx.m[2]>=8,l:b=>b.sx.m[1]>=8,v:b=>b.sx.m[3]>=8,val:b=>b.sx.m[6]>=8,heat:b=>(b.sx.hx||5)>=7}[P.m],ML={sw:'sweet',fr:'fresh',p:P.asc?'quiet':'strong',c:'complimented',l:'long lasting',v:'versatile',val:'good value',heat:'made for heat'}[P.m];if(MF){const g=F.filter(MF);if(g.length){F=g;lab.push(ML)}}
+    if(P.unk.length&&!lab.length&&!oc)miss=P.unk.join(' ')}}
+  if(!F.length){miss=lab.join(' ');F=ALL;lab=[]}
+  const seen=new Set(),A0=F.map(b=>score(b,p,w,oc)).sort((a,b)=>b.v-a.v||(a.b.ov||99)-(b.b.ov||99)),one1=A0.filter(x=>{const f=x.b.fam||x.b.k;if(F.length>8&&seen.has(f))return false;seen.add(f);return true});if(off>=one1.length)off=0;const L=one1.slice(off,off+5);
+  const best=L[0],m=mood(w.f),bs=verdict(best.b,w,best.s),what=lab.length?lab.join(', '):'';
+  if(weatherQ){const e=per('tonight'),e2=at(e),k=per('tomorrow'),k2=at(k);return card('Weather',deg(w)+' '+p.l,say(p,w)+'<p class="askl">'+({hot:'Fresh and light only. Leave the heavy winter shelves closed.',warm:'Lean fresh by day, a little warmer after sunset.',mild:'Almost anything works, so go by mood.',cool:'Your Winter side is made for this.'}[m])+(w.live&&/rain/.test(n)?w.r?' Rain is likely.':' No rain expected.':'')+'</p>'+(w.live?'<p class="askd">'+[[e,e2],[k,k2]].filter(z=>z[0].l!==p.l&&z[1].live).map(z=>cap1(z[0].l)+' '+deg(z[1])).join(', ')+'.</p>':'')+'<p class="askd"><b>What suits it</b></p>'+list(L.slice(0,3)),'<button class="lyb" data-toask="what should i wear today">Pick for today</button><button class="lyb" data-toask="what should i wear tonight">Pick for tonight</button>')}
+  return card('Pick for '+(oc?oc.n+' ':'')+p.l,nm(best.b),(miss?'<p class="askl">I could not find \u201c'+esc(miss)+'\u201d in your vault, so these are the best of everything you own.</p>':'')+say(p,w)+'<p class="askl">'+(lab.length?(best.s<42?'Honestly, none of your '+esc(what)+' bottles suit this weather. The least wrong one is on top.':'The best of your '+esc(what)+' bottles for '+(p.ng?'a ':'')+m+(p.ng?' night.':' weather.')):esc(bs[1]))+'</p>'+list(L),(one1.length>5?'<button class="lyb" data-wxn>Show five others</button>':'')+cmp2(L))}
+ /* elsewhere on the site "today" becomes the weather it stands for */
+ function sub(raw){const s=String(raw||'');if(!TIME.test(s.toLowerCase()))return s;if(LAYER.test(norm(s))&&names(s).length>1)return s.replace(new RegExp('\\b(?:for |on )?'+TIME.source,'gi'),' ').replace(/\s+/g,' ').trim();const p=per(norm(s)),w=at(p),T=w.f,ph=T>=30?(p.ng?'on a summer night':'in summer'):T<=22?(p.ng?'on a winter night':'in winter'):p.ng?'at night':'';return s.replace(new RegExp('\\b(?:for |on )?'+TIME.source,'gi'),ph).replace(/\s+/g,' ').trim()}
+ const tag=(h,raw)=>{const p=per(norm(raw));return h.replace(/(<div class="askh">[\s\S]*?<\/div>)/,(m)=>m+say(p,at(p)))};
+ function line(){const e=$('#wxl');if(!e)return;const p=per('now'),w=at(p);e.innerHTML=w.live?'<b>'+(w.lo===w.hi?w.lo:r0((w.lo+w.hi)/2))+'\u00b0</b> in Manama, feels like '+r0(w.f)+'\u00b0<span>What suits it</span>':'Live weather did not load<span>Try again</span>';e.dataset.live=w.live}
+ document.addEventListener('click',e=>{if(!e.target.closest)return;if(e.target.closest('[data-wxn]')){off+=5;ASKP.refresh();return}const b=e.target.closest('#wxl');if(b){if(b.dataset.live==='1')return ASKP.ask('what should i wear '+(per('now').ng?'tonight':'today'),true);b.innerHTML='Checking the weather';bad=0;load(line)}});
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});setTimeout(()=>{line();load()},400);
+ const now=()=>{const w=at(per('now'));return w.live?{t:Date.now(),temp:r0((w.lo+w.hi)/2),feel:r0(w.f),hum:w.h}:null};
+ return{ask:ask,is:is,sub:sub,tag:tag,load:load,now:now,has:t=>TIME.test(norm(t)),line:line,sea:sea,at:at,per:per}})();
 
 /*LY-END*/
 window.__V={get CMP(){return CMP},get ASK(){return ASK},get SXK(){return SXK},get ALL(){return ALL},get NLU(){return NLU},get SMART(){return SMART},get FR(){return FR},get AX(){return AX},get ASKP(){return ASKP},get ROUTE(){return ROUTE},get CATQ(){return CATQ},get SEL(){return SEL},get OCC(){return OCC},get PLAN(){return PLAN},get MIX(){return MIX},get FLOW(){return FLOW},get SET(){return SET},get LS(){return LS},LY:{fromQ:q=>{$("#lyq").value=q;lyFromQ(q)},render:()=>lyRender(),board:()=>LYB,ctx:()=>lyCtx(),last:()=>LYR,list:()=>lyLast,total:()=>LY_TOTAL,rm:v=>{lyRm(v);lyRender()},def:()=>LYDEF()},get NAV(){return NAV}};
