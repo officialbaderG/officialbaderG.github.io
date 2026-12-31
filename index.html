@@ -2933,6 +2933,23 @@ body:not(.picking) .akt>.ocln,body:not(.picking) .akt>.hhb.hhb{display:inline-bl
 @media(max-width:375px){.bcg .bca{font-size:11.6px}.rail-in .brand{margin-right:auto}.kact button span,.kact button{font-size:12.4px}}
 
 body:has(#drawer.on,#sxmodal.on,.fsheet.on:not(.dk)) .dk .fsbody{overflow:hidden}
+
+/* ==== v95: what each bottle is best at ==== */
+.uq,.uqp b{font:600 13.5px/1.3 var(--sans);font-style:normal;text-decoration:none;color:#ffcf8b;letter-spacing:0}
+.uqp{margin:7px 0 0;font:400 13.5px/1.35 var(--sans);color:#b9a585}.phero .uqp{margin:9px 0 0;font-size:14px}.phero .uqp b{font-size:14.5px}
+.bl .nm .uq,.bl .row em.uq{grid-column:auto}.bl .row .nm+*{}.bl .row em.uq{display:block;margin-top:3px}
+.fmi .uq{display:block;margin:2px 0 1px}
+.solo .bcd .uqp{grid-column:2;margin:3px 0 0}.solo .bcd px-b{grid-row:1/5}
+.bch{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 0 13px;padding:1px}.bch::-webkit-scrollbar{display:none}
+.bch button{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:0 14px;border-radius:12px;border:1px solid rgba(240,169,90,.36);background:linear-gradient(180deg,rgba(255,196,120,.08),rgba(18,7,3,.18));color:#f3dfbb;font:500 14px var(--sans)}
+.bch small{font:600 12.5px var(--sans);color:#c9a877}.bch button.on{background:linear-gradient(180deg,#f6b97e,#e0913f);border-color:#ffd08a;color:#1a0c06}.bch button.on small{color:#4a240c}
+.bcg+.bln{margin:14px 0 0;justify-content:center;min-height:44px;border:1px solid rgba(240,169,90,.36);border-radius:14px;padding:0 14px}.bcg+.bln .gor{margin-left:0}
+@media(min-width:1000px){.bch+.bcg:not(.solo){grid-template-columns:repeat(auto-fill,minmax(178px,214px))}}
+.fres.list .bc>.uqp{grid-column:2;grid-row:3;margin:2px 0 0;text-align:left}.fres.list .bc>px-b{grid-row:1/4!important;align-self:center}.fres.list .bc>.bmk{grid-row:1/4!important;align-self:center}
+@media(min-width:1360px){.bsh+.bcg:not(.solo),.bch+.bcg:not(.solo){grid-template-columns:repeat(var(--n),minmax(0,214px))!important}}
+.uql{list-style:none;margin:10px 0 4px;padding:0;display:grid;gap:0}.uql li{padding:10px 0;border-top:1px solid rgba(240,169,90,.14);font:400 15px/1.35 var(--sans);color:#c9b48f}.uql li:first-child{border-top:0}.uql b{font-weight:600;color:#ffcf8b;font-size:15.5px}
+.uqr{display:grid;margin:10px 0 4px}.uqi{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;border-top:1px solid rgba(240,169,90,.14)}.uqi:first-child{border-top:0}.uqi>button:first-child{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;padding:8px 0;text-align:left;min-height:62px}.uqr px-b{--w:38px}.uqr b{display:block;font:500 15.5px/1.25 var(--sans);color:#f6e6c8}.uqr .uq small{font-weight:400;color:#b9a585;font-size:13px}
+@media(min-width:900px){.uqr{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 26px}.uqi:nth-child(2){border-top:0}}
 /* ==== v82, Layer for */
 .gi{width:20px;height:20px;flex:none}.k1{color:#f0b878}.k2{color:#7fd0c4}.gch{width:16px;height:16px;flex:none;color:#cdb088;transition:transform .2s}
 #gomain{margin:16px 0 0}.gocon{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
@@ -3535,7 +3552,7 @@ function houseHTML(n,hl){
  const h=H(n),sm=h.season==='Summer',rows=h.rows.filter(r=>!r.plaque),plq=h.rows.filter(r=>r.plaque);
  const li=h.rows.map(r=>{if(r.plaque)return '<li class="pqli"><span class="pqn">'+r.pos+'</span>'+(r.plaque==='shaik'?shaikHTML():argosHTML())+'</li>';const also=ALL.filter(b=>b.brand===r.brand&&!(b.h===n&&b.ix===r.ix));
   const ln=lineOf(n,r.ix),g=ln?rows.filter(x=>lineOf(n,x.ix)):[],a=ln&&g[0]===r,z=ln&&g[g.length-1]===r;
-  return (a?'<li class="lnh"><b>The '+ln.n+' line</b><span>Number '+ln.rank+' in your '+ln.rs+' Top 10</span></li>':'')+'<li class="'+(r.rank||ln?'top ':'')+(ln?'grp '+(z?'gz ':''):'')+(hl===r.ix?'hl open':'')+'" data-ix="'+r.ix+'"><button class="row" aria-haspopup="dialog"><span class="ix">'+r.pos+'</span>'+PX.pic(r)+'<span class="nm">'+esc(r.name)+'<small>'+SEA.mark(SEA.of(n+'.'+r.ix,h.season))+'<i class="tr t-'+r.tier+'"></i>'+TN[r.tier]+(r.rank||r.ov||ln?'<span class="rke">'+EMB.both(Object.assign({},r,{season:h.season},ln?{rank:ln.rank,rs:ln.rs}:{}))+'</span>':'')+'</small></span></button>'+
+  return (a?'<li class="lnh"><b>The '+ln.n+' line</b><span>Number '+ln.rank+' in your '+ln.rs+' Top 10</span></li>':'')+'<li class="'+(r.rank||ln?'top ':'')+(ln?'grp '+(z?'gz ':''):'')+(hl===r.ix?'hl open':'')+'" data-ix="'+r.ix+'"><button class="row" aria-haspopup="dialog"><span class="ix">'+r.pos+'</span>'+PX.pic(r)+'<span class="nm">'+esc(r.name)+'<small>'+SEA.mark(SEA.of(n+'.'+r.ix,h.season))+'<i class="tr t-'+r.tier+'"></i>'+TN[r.tier]+(r.rank||r.ov||ln?'<span class="rke">'+EMB.both(Object.assign({},r,{season:h.season},ln?{rank:ln.rank,rs:ln.rs}:{}))+'</span>':'')+'</small><em class="uq">'+(u=>u?u.lab:(UNQ.one(SXK[n+'.'+r.ix])||{lab:''}).lab)(UNQ.shelf(n)[n+'.'+r.ix][0])+'</em></span></button>'+
   '<div class="det"><div class="tags"><span class="tag"><i class="t-'+r.tier+'"></i>'+TN[r.tier]+'</span><span class="tag">'+esc(r.brand)+'</span><span class="tag">'+esc(r.ctry)+'</span>'+EMB.tags(Object.assign({},r,{season:h.season,k:n+'.'+r.ix}),1)+'</div>'+
   (also.length?'<div class="also"><span style="font-size:12px;color:var(--faint);letter-spacing:.1em;text-transform:uppercase">Also from '+esc(r.brand)+'</span>'+also.slice(0,6).map(b=>'<button data-h="'+b.h+'" data-ix="'+b.ix+'">'+esc(b.name.replace(b.brand,'').trim()||b.name)+' · '+b.h+'</button>').join('')+'</div>':'')+'</div></li>'}).join('');
  const node=(x,lab)=>x.cat?'<button class="nbn" data-go="'+x.cat+'"><b>'+lab+' · Cat '+x.cat+' '+esc(x.name)+'</b><span>'+esc(x.desc)+'</span></button>':'<div class="nbn dead"><b>'+lab+' · '+(lab==='Before'?'Start':'End')+'</b><span>'+esc(x.desc)+'</span></div>';
@@ -3722,7 +3739,7 @@ const famOf=id=>FAM.find(f=>f.id===id);
 const famPic=f=>f.L.length>2?PX.trio(f.L):PX.duo(f.L[0],f.L[1]);
 const famShort=(b,f)=>b.name.replace(f.brand,'').trim()||b.name;
 const famCard=f=>'<button class="fln'+(FS.fam===f.id?' on':'')+'" data-fam-go="'+f.id+'" aria-pressed="'+(FS.fam===f.id)+'">'+famPic(f)+'<span><b>'+esc(f.n)+'</b><small>'+esc(f.brand)+' \u00b7 '+f.L.length+'</small></span></button>';
-const famHead=f=>'<div class="fmh"><button class="fmlg" data-kg="bn:'+esc(f.brand)+'" aria-label="Everything from '+esc(f.brand)+'">'+PX.logo(f.brand)+'</button><h3>The '+esc(f.n)+' line</h3><p>'+f.L.length+' bottles, each one next to its siblings</p><div class="fmr">'+f.L.map(b=>'<button class="fmi" data-fam-open="'+b.k+'">'+PX.pic(b)+'<span><b>'+esc(famShort(b,f))+'</b><i>'+SEA.ic(b.lv)+SEA.NM[b.lv]+' \u00b7 '+esc(b.hn)+'</i><em>'+esc((b.pf&&b.pf.E||b.sum||'').replace(/^./,c=>c.toUpperCase()))+'</em></span></button>').join('')+'</div><div class="fma"><button class="btn" data-fam-cmp="'+f.id+'">Compare the line</button><button class="btn ghost" data-fam-go="">Show everything</button></div></div>';
+const famHead=f=>'<div class="fmh"><button class="fmlg" data-kg="bn:'+esc(f.brand)+'" aria-label="Everything from '+esc(f.brand)+'">'+PX.logo(f.brand)+'</button><h3>The '+esc(f.n)+' line</h3><p>'+f.L.length+' bottles, and what each one does best</p><div class="fmr">'+f.L.map(b=>'<button class="fmi" data-fam-open="'+b.k+'">'+PX.pic(b)+'<span><b>'+esc(famShort(b,f))+'</b><u class="uq">'+UNQ.lab(f.L,b)+'</u><i>'+SEA.ic(b.lv)+SEA.NM[b.lv]+' \u00b7 '+esc(b.hn)+'</i><em>'+esc((b.pf&&b.pf.E||b.sum||'').replace(/^./,c=>c.toUpperCase()))+'</em></span></button>').join('')+'</div><div class="fma"><button class="btn" data-fam-cmp="'+f.id+'">Compare the line</button><button class="btn ghost" data-fam-go="">Show everything</button></div></div>';
 const famRow=n=>{const L=FAM.filter(f=>f.brand===n);return L.length?'<div class="fmb"><div class="lab">'+(L.length>1?'Lines in this house':'The line in this house')+'</div><div class="flg">'+L.map(famCard).join('')+'</div></div>':''};
 const nicheHead=L=>'<div class="nkh"><i></i><h3>Niche and private</h3><p>'+L.length+(L.length===1?' bottle':' bottles')+' from '+new Set(L.map(b=>b.brand)).size+' houses</p></div>';
 const nicheCard=(b,i)=>'<div class="nkc" tabindex="0" role="button" data-kid="'+b.k+'" data-nk="'+b.k+'" style="--i:'+Math.min(i,14)+'" aria-label="'+esc(b.name)+'"><span class="nkl">'+PX.logo(b.brand)+'</span>'+PX.big(b)+'<b>'+esc(b.name.replace(b.brand,'').trim()||b.name)+'</b><p>'+esc((b.pf&&b.pf.E||'').replace(/^./,c=>c.toUpperCase()))+'</p><small>'+SEA.ic(b.lv)+SEA.NM[b.lv]+'<u>'+esc(b.hn)+'</u></small>'+(b.rank||b.ov||b.plaque?'<span class="nkr">'+EMB.both(b)+(b.plaque?'<em>'+(b.plaque==='shaik'?'The 100th bottle':'The priciest')+'</em>':'')+'</span>':'')+'</div>';
@@ -3789,7 +3806,7 @@ function ghHTML(g){let t,x='',c='';const n=g.items.length,nb='<small>'+n+(n===1?
  return '<div class="gh gh2'+c+'" data-g="'+esc(g.k)+'"><button class="gtog" aria-expanded="'+!FS.shut[FS.grp+g.k]+'">'+t+'<span class="gc">'+n+'</span><svg class="ico chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button>'+x+'</div>'}
 function plaqueHTML(b,i){return '<div class="fplaque" data-h="'+b.h+'" data-ix="'+b.ix+'" style="--i:'+Math.min(i,14)+'">'+(b.plaque==='shaik'?shaikHTML():argosHTML())+(b.ov?EMB.tag('O',b.ov).replace('rkt','rkt fpb'):'')+'<div class="fpcap"><b>'+b.h+'</b>'+esc(b.hn)+' \u00b7 '+where(b.h)+'</div></div>'}
 function cardHTML(b,i){
- return '<div class="bc'+(b.plaque?' bcx pq-'+b.plaque:'')+'" tabindex="0" role="button" data-h="'+b.h+'" data-ix="'+b.ix+'" style="--i:'+Math.min(i,14)+'" aria-label="'+esc(b.name)+', category '+b.h+', number '+b.pos+'">'+PX.pic(b)+'<span class="nm">'+esc(FS.lay==='list'?b.name:lyShort(b))+'</span><span class="by"><span class="lk" data-brand="'+esc(b.brand)+'">'+esc(b.brand)+'</span> \u00b7 <span class="lk" data-ctry="'+esc(b.ctry)+'">'+esc(b.ctry)+'</span></span><span class="bmk">'+SEA.ic(b.lv)+'<i class="t-'+b.tier+'" title="'+TN[b.tier]+'"></i>'+(b.rank?EMB.em(b.rs[0],b.rank):b.ov?EMB.em('O',b.ov):'')+(b.plaque?'<em class="pqt">'+(b.plaque==='shaik'?'100th':'Priciest')+'</em>':'')+'<span class="hr">'+esc((b.pf&&b.pf.HR||'').split(',')[0])+' h</span></span></div>'}
+ return '<div class="bc'+(b.plaque?' bcx pq-'+b.plaque:'')+'" tabindex="0" role="button" data-h="'+b.h+'" data-ix="'+b.ix+'" style="--i:'+Math.min(i,14)+'" aria-label="'+esc(b.name)+', category '+b.h+', number '+b.pos+'">'+PX.pic(b)+'<span class="nm">'+esc(FS.lay==='list'?b.name:lyShort(b))+'</span><span class="by"><span class="lk" data-brand="'+esc(b.brand)+'">'+esc(b.brand)+'</span> \u00b7 <span class="lk" data-ctry="'+esc(b.ctry)+'">'+esc(b.ctry)+'</span></span>'+(FS.lay==='list'?UNQ.line(b):'')+'<span class="bmk">'+SEA.ic(b.lv)+'<i class="t-'+b.tier+'" title="'+TN[b.tier]+'"></i>'+(b.rank?EMB.em(b.rs[0],b.rank):b.ov?EMB.em('O',b.ov):'')+(b.plaque?'<em class="pqt">'+(b.plaque==='shaik'?'100th':'Priciest')+'</em>':'')+'<span class="hr">'+esc((b.pf&&b.pf.HR||'').split(',')[0])+' h</span></span></div>'}
 let UR=null;/* the bottles the words found, before the filters */
 function fcnt(){$$('#fcontrols [data-cnt],#sxsheet [data-cnt]').forEach(el=>{const f=el.dataset.cnt,v=el.dataset.val;
  const n=ALL.filter(b=>(!UR||UR.has(b.k))&&fm(b,f)&&(v==='all'||(f==='season'?b.lv===SEA.LV(v):f==='tier'?b.tier===v:(v==='star'?!!b.rank:v==='ov'?!!b.ov:!!b.plaque)))).length;
@@ -5092,7 +5109,7 @@ const SMART=(()=>{const CDN='https://cdn.jsdelivr.net/npm/@huggingface/transform
   "await ex(['warm up'],{pooling:'mean',normalize:true});self.postMessage({ready:1});return}"+
   "const o=await ex(d.texts,{pooling:'mean',normalize:true});const a=new Float32Array(o.data);self.postMessage({id:d.id,data:a},[a.buffer])}catch(err){self.postMessage({id:d.id,err:String(err&&err.message||err)})}};";
  function embed(texts){return new Promise((res,rej)=>{const id=++seq;waits[id]={res,rej};W.postMessage({id,texts})})}
- async function loadVec(){const r=await fetch(base()+'smart/vectors.bin?v=94',{cache:'no-cache'});if(!r.ok)throw new Error('vectors '+r.status);const buf=await r.arrayBuffer();
+ async function loadVec(){const r=await fetch(base()+'smart/vectors.bin?v=95',{cache:'no-cache'});if(!r.ok)throw new Error('vectors '+r.status);const buf=await r.arrayBuffer();
   const hl=new DataView(buf).getUint32(0,true),head=JSON.parse(new TextDecoder().decode(new Uint8Array(buf,4,hl))),D=head.dims,off=4+hl;
   const nf=head.nf||1,ne=head.ne||0,T=head.na+head.nb*nf+ne;V={na:head.na,nb:head.nb,nf:nf,ne:ne,el:head.el||[],D:D,keys:head.keys,sc:new Float32Array(buf.slice(off,off+T*4)),q:new Int8Array(buf,off+T*4,T*D)};
   ALI=NLU.aliases().map(a=>a.txt);okA=head.ahash===NLU.ahash()&&ALI.length===head.na}
@@ -7266,9 +7283,9 @@ const HH=(()=>{
   if(W.kn)l2.push('One warning: '+W.kn.toLowerCase()+'.');
   let h='<div class="cverd">'+(note?'<p class="hhl hhnt">'+esc(note)+'</p>':'')+'<p class="cvt">'+esc(v)+'.</p>'+(l2.length?'<p class="hhl">'+esc(l2.join(' '))+'</p>':'')+(K.unk.length?'<p class="lywarn"><b>Not judged.</b> I have no measure for '+esc(and(K.unk.map(x=>'"'+x+'"')))+', so it did not count.</p>':'')+'</div>';
   h+='<div class="lab">'+(A.length?'Ranked on '+esc(and(wl)):'Ranked for '+esc(lc(cl)))+'</div><div class="hhk">'+O.map((x,i)=>{const st=KS.filter(k=>lead[k]===x.p).map(k=>lc(D[k][0])),wk=KS.filter(k=>last[k]===x.p).map(k=>lc(D[k][0]));
-   return '<div class="hhr'+(i?'':' win')+'" data-kid="'+x.p.id+'"><i>'+(i+1)+'</i>'+PX.of(x.p.id)+'<div><b>'+esc(x.p.name)+'</b>'+(A.length?'<p class="hhv">'+A.map(a=>'<span>'+esc(cap(a.lab.replace(/^less /,'')))+' <b>'+(Math.max(0,Math.min(1,val(x.p,a)))*10).toFixed(1)+'</b></span>').join('')+'</p>':'')+(st.length?'<p><em>Highest</em> '+esc(and(st.slice(0,4)))+'</p>':'')+(wk.length?'<p><em>Lowest</em> '+esc(and(wk.slice(0,3)))+'</p>':'')+(!st.length&&!wk.length?'<p>In the middle on everything, no extremes.</p>':'')+(x.kn?'<p class="kn">'+esc(x.kn)+'</p>':'')+'</div><strong>'+(RK?x.rs:A.length?Math.round(x.c*100):x.fit)+'<small>of 100</small></strong></div>'}).join('')+'</div>';
+   return '<div class="hhr'+(i?'':' win')+'" data-kid="'+x.p.id+'"><i>'+(i+1)+'</i>'+PX.of(x.p.id)+'<div><b>'+esc(x.p.name)+'</b>'+(A.length?'<p class="hhv">'+A.map(a=>'<span>'+esc(cap(a.lab.replace(/^less /,'')))+' <b>'+(Math.max(0,Math.min(1,val(x.p,a)))*10).toFixed(1)+'</b></span>').join('')+'</p>':'')+(st.length?'<p><em>Highest</em> '+esc(and(st.slice(0,4)))+'</p>':'')+(wk.length?'<p><em>Lowest</em> '+esc(and(wk.slice(0,3)))+'</p>':'')+(!st.length&&!wk.length?(p=>p&&!/\+/.test(x.p.id)&&UNQ.one(p)?'<p><em>'+UNQ.one(p).lab+'</em> '+esc(UNQ.one(p).in)+'</p>':'<p>Even across the board.</p>')(SXK[x.p.id]):'')+(x.kn?'<p class="kn">'+esc(x.kn)+'</p>':'')+'</div><strong>'+(RK?x.rs:A.length?Math.round(x.c*100):x.fit)+'<small>of 100</small></strong></div>'}).join('')+'</div>';
   if(A.length)h+='<div class="lab">Your criteria, one by one</div>'+A.map(a=>{const m=a.goal==='min',f=p=>Math.max(0,Math.min(1,val(p,a)));return '<div class="hhc"><h4>'+esc(cap(a.lab))+(m?' <small>lowest wins</small>':'')+'</h4>'+(m?rows(P,p=>1-f(p),p=>noteLine(p,a),x=>(f(x.p)*10).toFixed(1)):rows(P,f,p=>noteLine(p,a)))+'</div>'}).join('');
-  h+='<div class="lab">Everything else</div><div class="hha">'+(A.length?'<details class="hhd" open><summary><span>Overall, '+esc(lc(cl))+'</span><em>'+esc(ov[0].p.name)+'</em></summary>'+rows(P,p=>CMP.fit(p.cp,cx)/100,p=>CMP.knock(p.cp,cx),x=>Math.round(x.v*100))+'</details>':'')+
+  h+='<div class="lab">Score by score</div><div class="hha">'+(A.length?'<details class="hhd" open><summary><span>Overall, '+esc(lc(cl))+'</span><em>'+esc(ov[0].p.name)+'</em></summary>'+rows(P,p=>CMP.fit(p.cp,cx)/100,p=>CMP.knock(p.cp,cx),x=>Math.round(x.v*100))+'</details>':'')+
    KS.filter(k=>!A.some(a=>a.type==='m'&&a.key===k)).map((k,i)=>{const L=P.slice().sort((a,b)=>b.cp.v[k]-a.cp.v[k]),t=L.filter(p=>L[0].cp.v[k]-p.cp.v[k]<.05);return '<details class="hhd"'+(/^[PLC]$/.test(k)?' open':'')+'><summary><span>'+D[k][0]+'</span><em>'+esc(t.length===n?'All level':t.length>1?t.length+' tied':L[0].name)+'</em></summary>'+rows(P,p=>p.cp.v[k]/10,k==='L'?p=>p.kind==='solo'&&p.bs[0].pf&&p.bs[0].pf.HR?p.bs[0].pf.HR+' hours on skin':'':null)+'</details>'}).join('')+'</div>';
   h+='<div class="lab">Best one for each moment</div><div class="hhm">'+Object.keys(CMP.CX).map(c=>{const s=P.map(p=>({p:p,f:CMP.fit(p.cp,c),k:CMP.knock(p.cp,c)})).sort((a,b)=>(a.k?1:0)-(b.k?1:0)||b.f-a.f);return '<div><span>'+esc(CMP.CX[c].lab)+'</span><b>'+esc(s[0].p.name)+'</b><em>'+s[0].f+'</em></div>'}).join('')+'</div>';
   h+='<div class="lab">How each one smells</div><div class="hha">'+O.map((x,i)=>{const p=x.p;let t='';if(p.kind==='solo'){const b=p.bs[0],f=b.pf||{};t='<p class="hhs">'+esc(b.sum||dot(f.E))+'</p>'+[['Opening',f.O],['Heart',f.H],['Drydown',f.D]].filter(z=>z[1]).map(z=>'<p><em>'+z[0]+'</em> '+esc(dot(z[1]))+'</p>').join('')+(b.rx?'<p><em>People</em> '+esc(b.rx)+'</p>':'')+'<button class="lyb" data-askopen="'+b.k+'">Open profile</button>'}
@@ -8866,7 +8883,7 @@ const ASKP=(()=>{const KEY='vault_ask';let TH=[],ready=false;try{TH=JSON.parse(l
  /* "does X work for the office": work is the verb there, not the place */
  const verb=t=>String(t).replace(/^\s*(does|would|will|do)\s+(?!i\b|you\b|we\b)(.+?)\s+works?\s+(?=(for|in|on|at|as)\b)/i,(m,a,b)=>(a.toLowerCase()==='do'?'are ':'is ')+b+' good ');
  function reply(x){const e0=x.e,q0=x.q;x.e=verb(e0);{const c=MIND.canon(x.e);if(c&&!MIND.ask(x.e))x.e=x.q=c}let tm=0;if(WX.has(x.e)&&!MIND.ask(x.e)&&!WX.ask(x.e)){tm=1;x.e=x.q=WX.sub(x.e)}try{const h=reply0(x);return tm&&!x.miss?(x.h=WX.tag(h,e0)):h}finally{x.e=e0;x.q=q0}}
- function reply0(x){let h='';WQ=x.q||x.e;{const e=RWQ(x.q);if(e)x.e=x.rw=e}try{h=(x.fx&&FILT.ask(x.e,x.fx))||AX.thing(x.q||x.e)||OWN.ask(x.q||x.e)||GOALV.ask(x.q||x.e)||MIND.ask(x.e)||WX.ask(x.e)||BR.ask(x.rw||x.q||x.e)||ASKZ.quick(x.rw||x.q||x.e)||ASKZ.quick(x.e)||ASK.answer(x.e,null,SMART.get(SP.rewrite(x.e).sem||x.e))||''}catch(e){console.warn('ASKP',e)}
+ function reply0(x){let h='';WQ=x.q||x.e;{const e=RWQ(x.q);if(e)x.e=x.rw=e}try{h=(x.fx&&FILT.ask(x.e,x.fx))||BR.tell(x.q||x.e)||AX.thing(x.q||x.e)||UNQ.ask(x.q||x.e)||OWN.ask(x.q||x.e)||GOALV.ask(x.q||x.e)||MIND.ask(x.e)||WX.ask(x.e)||BR.ask(x.rw||x.q||x.e)||ASKZ.quick(x.rw||x.q||x.e)||ASKZ.quick(x.e)||ASK.answer(x.e,null,SMART.get(SP.rewrite(x.e).sem||x.e))||''}catch(e){console.warn('ASKP',e)}
   try{const F=FR.parse(x.e);x.F=F;x.list=(AX.list()&&AX.answer(x.e))?AX.list().slice():F.opts.map(o=>o.solo||o.base)}catch(e){x.list=[]}
   const ks=[...h.matchAll(/data-askopen="([^"]+)"/g)].map(m=>m[1]);if(!x.list.length)x.list=[...new Set(ks)].slice(0,5);
   if(!h&&x.F&&x.F.opts.length===1&&x.F.opts[0].solo&&!x.F.amb.length&&(!x.F.asp.length||/^(tell me|describe|explain|whats|what is|what about|thoughts)\b/.test(norm(x.e))))h=ASK.answer('what does '+SXK[x.F.opts[0].solo].name+' smell like',null,null)||'';if(!h&&x.F&&x.F.opts.length===1&&!x.F.opts[0].solo&&!x.F.asp.length)h=ASK.answer('how does '+optT(x.F.opts[0])+' smell',null,null)||'';
@@ -9025,6 +9042,146 @@ const FLOW=(()=>{
  addEventListener('resize',()=>bar());setTimeout(bar,0);
  return{msg:msg,panel:panel,seed:v=>{const k=key(),x=P[v].snap();SN[k]={v:v,s:x,y:0};history.replaceState(Object.assign({},history.state||{},{f:k}),'');CUR=history.state;PREV[v]=x},here:()=>{LH=location.hash},wipe:v=>{const a=P[v];if(!a)return;const o=v!=='ask'&&a.on()?a.snap():null;if(a.on()||a.chg&&a.chg())a.clear();if(v==='ask')ABOUT.set([]);PREV[v]=o;delete RES[v];rsm(v);shut(v);sync(v)},land:land,clear:clear,tab:tab,sync:sync,help:help,toast:msg,P:P}})();
 
+/* ============ what each bottle is best at. One rule everywhere: it has to win it, by a real distance, against the bottles it is shown with ============ */
+const UNQ=(()=>{
+ const VI=n=>SMX.VO.find(o=>o.n===n),VF={},vfit=(b,n)=>{const c=VF[n]||(VF[n]={});if(c[b.k]===undefined){const o=VI(n);c[b.k]=OCC.fit(b,{r:o.r,tx:/(?!)/,vb:o.vk,hand:[],ho:[]},null,'B').v}return c[b.k]};
+ const OF={},ofit=(b,g,x)=>{const c=OF[g+'.'+(x||'')]||(OF[g+'.'+(x||'')]={});if(c[b.k]===undefined){const G=OCC.T.find(z=>z.id===g),X=x?G.subs.find(z=>z.id===x):null,on=(X&&X.s)||G.s,ss=on?[on]:['S','W'];const v=ss.filter(s=>SEA.can(b,s)).map(s=>{const f=OCC.fit(b,G,X,s);return f.out?[0,0]:[f.v,f.made?f.v:0]});c[b.k]=[Math.max(0,...v.map(z=>z[0])),Math.max(0,...v.map(z=>z[1]))]}return c[b.k]};
+ const vt=(b,i)=>{const d=SEA.D[b.k],v=d&&d[1];if(!v||v.some(x=>x===null))return 0;return v[i]*2-(v[0]+v[1]+v[2]+v[3])/4};
+ const hr=b=>{const t=String(b.pf&&b.pf.HR||'').split(',')[0],n=(t.match(/\d+(?:\.\d+)?/g)||[]).map(Number);return n.length?(n.length>1?(n[0]+n[1])/2:n[0]+(/plus|over|more/.test(t)?1:0)):b.sx.m[1]};
+ const A=[],add=(k,lab,w,f,ok,gap)=>A.push({k:k,lab:lab,w:w,f:f,ok:ok||(()=>true),gap:gap||0});
+ /* what it does on skin, from the votes */
+ add('p','Projects most',1.5,b=>b.sx.m[0],0,.1);add('l','Lasts longest',1.5,b=>b.sx.m[1],0,.1);A[A.length-1].also=hr;add('c','Most compliments',1.5,b=>b.sx.m[2],b=>b.sx.m[2]>=6,.5);add('v','Most versatile',1.4,b=>b.sx.m[3],b=>b.sx.m[3]>=6,.5);add('val','Best value',1.15,b=>b.sx.m[6],b=>b.sx.m[6]>=6,.5);
+ /* when */
+ add('heat','Best in the heat',1.4,b=>b.sx.hx||0,b=>b.sx.hx>=6,.5);add('cold','Best for the cold',1.3,b=>vt(b,3)/10,b=>SEA.can(b,'W')&&vt(b,3)>40,.5);add('spr','Best for spring',1.05,b=>vt(b,0)/10,b=>vt(b,0)>60,.5);add('aut','Best for autumn',1.05,b=>vt(b,2)/10,b=>vt(b,2)>60,.5);
+ /* where */
+ `date||Best for a date|1.4
+date|first|Best first date|1.15
+date|dinner|Best dinner date|1.15
+date|dessert|Best coffee date|1.1
+date|drive|Best for a drive|1.05
+date|cinema|Best at the cinema|1.05
+date|roof|Best rooftop date|1.1
+date|sea|Best by the sea|1.05
+close|night|Best for a movie night|1.05
+close|blanket|Best under a blanket|1.05
+close|after|Best after dinner|1.05
+work|present|Best for presenting|1.05
+work|office|Best for the office|1.1
+work|dinner|Best from desk to dinner|1.1
+day|brunch|Best at brunch|1.05
+day|cafe|Best at the cafe|1.05
+day|park|Best for a bay walk|1.05
+night|roof|Best on a rooftop|1.1
+night|terrace|Best on a terrace|1.05
+night|group|Best at a group dinner|1.05
+night|house|Best at a house party|1.1
+casual|coffee|Best for a coffee run|1
+casual|cosy|Best for a cozy night|1.05
+family|lunch|Best for family lunch|1.05
+family|guests|Best with guests|1.05
+dress|birthday|Best for a birthday|1.05
+heat|ac|Best in and out of AC|1.1
+cold|first|Best for the first cool nights|1.05
+cold|outside|Best on a cold night out|1.1
+notice|classy|Loud but classy|1.15
+notice|fresh|Loud and fresh|1.15
+notice|sweet|Loud and sweet|1.15
+notice|rare|Rarest pick|1.1
+close||Best up close|1.35
+close|stay|Best for staying over|1.15
+work||Best at work|1.35
+work|interviews|Best for interviews|1.1
+work|meeting|Best for a big meeting|1.15
+day||Best by day|1.2
+day|beach|Best at the beach|1.2
+day|mall|Best at the mall|1.05
+day|lunch|Best for lunch with friends|1
+night||Best at night|1.3
+night|club|Best in the club|1.25
+night|lounge|Best in a lounge|1.2
+night|shisha|Best over shisha|1.2
+casual||Easiest to reach for|1.2
+casual|errands|Best to spray and go|1
+casual|barber|Best after the barber|1.1
+family||Best with family|1.15
+family|majlis|Best for the majlis|1.2
+dress||Best dressed up|1.3
+dress|suit|Best with a suit|1.2
+dress|wedding|Best wedding guest|1.2
+dress|fine|Best for fine dining|1.1
+heat|humid|Best in humidity|1.15
+cold|jacket|Best under a jacket|1.15
+cold|rain|Best on a rainy day|1.05
+notice||Turns the most heads|1.3
+notice|allday|Best all day, no respray|1.1`.split('\n').forEach(l=>{const [g,x,t,w]=l.trim().split('|');if(OCC.T.some(z=>z.id===g&&(!x||z.subs.some(q=>q.id===x))))add('o:'+g+(x?'.'+x:''),t,+w,b=>ofit(b,g,x)[0]/10,b=>ofit(b,g,x)[1]>=62&&ofit(b,g,x)[1]===ofit(b,g,x)[0],.1)});
+ /* how it feels, only when reviewers say so */
+ `Sexy|Most seductive|1.4
+Romantic|Most romantic|1.15
+Classy|Classiest|1.2
+Old money|Most old money|1.15
+Luxurious|Most luxurious|1.15
+Mature|Most grown up|1.1
+Dark and mysterious|Most mysterious|1.2
+Bad boy|Biggest bad boy|1.1
+Clean|Cleanest|1.2
+Cosy|Coziest|1.15
+Smooth|Smoothest|1.1
+Crowd pleaser|Safest crowd pleaser|1.2
+Playful|Most playful|1.1
+Boss|Most boss energy|1.15
+Statement|Biggest statement|1.15
+One of a kind|Most one of a kind|1.25
+Sporty|Sportiest|1.15
+Holiday|Best holiday scent|1.15
+Calm|Calmest|1.05`.split('\n').forEach(l=>{const [n,t,w]=l.trim().split('|');if(VI(n))add('v:'+n,t,+w,b=>vfit(b,n)/10,b=>SMX.vibe(b,n)&&vfit(b,n)>=58,.1)});
+ /* how it smells, when nothing above is more useful */
+ add('fr','Freshest',1.05,b=>b.sx.m[5],b=>b.sx.m[5]>=7,.5);add('sw','Sweetest',1.05,b=>b.sx.m[4],b=>b.sx.m[4]>=7,.5);
+ `Smoke|Smokiest
+Leather|Most leather
+Coffee|Most coffee
+Tobacco|Most tobacco
+Boozy|Booziest
+Vanilla|Most vanilla
+Iris|Most iris
+Oud|Most oud
+Rose|Most rose
+Lavender|Most lavender
+Orange blossom|Most orange blossom
+Pineapple|Most pineapple
+Citrus|Most citrus
+Icy mint|Mintiest
+Ocean|Most ocean
+Incense|Most incense
+Cinnamon|Most cinnamon
+Amber|Most amber
+Cherry|Most cherry
+Honey|Most honey
+Vetiver|Most vetiver
+Barbershop|Most barbershop
+Mossy forest|Most piney
+Creamy sandalwood|Creamiest wood
+Tropical|Most tropical
+Berries|Most berry`.split('\n').forEach(l=>{const [n,t]=l.trim().split('|');add('s:'+n,t,.55,b=>SMX.val(b,n)*10,b=>SMX.val(b,n)>=.6,.8)});
+ let SD=null,PC=null;const prep=()=>{if(SD)return;SD={};PC={};A.forEach(d=>{const V=ALL.map(d.f),m=V.reduce((a,v)=>a+v,0)/V.length;SD[d.k]=Math.sqrt(V.reduce((a,v)=>a+(v-m)*(v-m),0)/V.length)||1;const s=V.slice().sort((a,b)=>a-b);PC[d.k]=v=>s.filter(x=>x<v).length/s.length})};
+ /* every claim a group can hand out: bottle key to its wins, best first */
+ function wins(L){prep();const o={};L.forEach(b=>o[b.k]=[]);if(L.length<2)return o;A.forEach(d=>{const V=L.map(b=>[d.f(b),b]).sort((x,y)=>y[0]-x[0]),t=V[0],u=V[1];if(d.also&&V.some(z=>d.also(z[1])>d.also(t[1])))return;if(!d.ok(t[1])||t[0]-u[0]<d.gap-1e-9||t[0]<=u[0])return;const mg=Math.min(1.6,(t[0]-u[0])/SD[d.k]);o[t[1].k].push({k:d.k,lab:d.lab,s:d.w*(.75+.35*mg)+.55*PC[d.k](t[0]),v:t[0],u:u[0],by:u[1].k})});Object.values(o).forEach(a=>a.sort((x,y)=>y.s-x.s));return o}
+ const C={},grp=(key,f)=>C[key]||(C[key]=wins(f()));
+ const TY={N:'niche',S:'designers',D:'dupes'},SN2={S:'summer bottles',MS:'mostly summer bottles',A:'all season bottles',MW:'mostly winter bottles',W:'winter bottles'};
+ function scopes(b){const o=[['all',.75,'of all '+ALL.length,()=>ALL],['t'+b.tier,.4,'of your '+TY[b.tier],()=>ALL.filter(x=>x.tier===b.tier)],['h'+b.h,.12,'of your '+H(b.h).name+' bottles',()=>ALL.filter(x=>x.h===b.h)],['s'+b.lv,.05,'of your '+SN2[b.lv],()=>ALL.filter(x=>x.lv===b.lv)]];if(ALL.filter(x=>x.brand===b.brand).length>1)o.push(['b'+b.brand,-.3,'of your '+b.brand+' bottles',()=>ALL.filter(x=>x.brand===b.brand)]);return o}
+ const ONE={};
+ function one(b){if(ONE[b.k])return ONE[b.k];const o=[];scopes(b).forEach(([k,w,t,f],i)=>grp(k,f)[b.k].forEach(x=>o.push(Object.assign({},x,{s:x.s+w,in:t,sc:k}))));o.sort((x,y)=>y.s-x.s);return ONE[b.k]=o[0]||null}
+ const of=L=>{const w=wins(L),r={};L.forEach(b=>r[b.k]=w[b.k][0]||null);return r};
+ /* a label for every bottle in a group: what it wins there, or what it wins in the vault */
+ const lab=(L,b)=>{const w=L.length>1?(L.uq||(L.uq=wins(L)))[b.k][0]:null;return w?w.lab:(one(b)||{lab:''}).lab};
+ const line=b=>{const x=one(b);return x?'<p class="uqp"><b>'+x.lab+'</b> '+esc(x.in)+'</p>':''};
+ /* asked in words: what is this one best at, what makes it stand out */
+ const claims=b=>{const o=[];scopes(b).forEach(([k,w,t,f])=>grp(k,f)[b.k].forEach(x=>o.push(Object.assign({},x,{s:x.s+w,in:t}))));o.sort((x,y)=>y.s-x.s);const u=new Set();return o.filter(x=>!u.has(x.lab)&&u.add(x.lab)).slice(0,5)};
+ const ask=raw=>{const t=String(raw||'').toLowerCase();if(!/\bbest (?:at|for)\s*\??$|\bbest use\b|what (?:makes|sets) .*(?:special|unique|stand out|different|apart)|\bstands? out\b.*\bfor\b|\bwhat .*\bgood (?:at|for)\s*\??$|\bspecial about\b|\bunique about\b/.test(t)||/\b(?:vs|versus|or|than|from)\b/.test(t))return '';let L=[];try{L=[...new Set(SET.roles(raw).list.map(z=>z.k))]}catch(e){}if(L.length!==1||!SXK[L[0]])return '';const b=SXK[L[0]],C=claims(b);if(!C.length)return '';
+  return '<div class="askc"><div class="askh"><span class="askk">Best at</span><h3>'+esc(b.name)+'</h3></div><ol class="uql">'+C.map(x=>'<li><b>'+x.lab+'</b> '+esc(x.in)+'</li>').join('')+'</ol><div class="askb"><button class="lyb" data-askopen="'+b.k+'">Open '+esc(lyShort(b))+'</button></div></div>'};
+ const reset=()=>{SD=null;[C,ONE,VF,OF].forEach(z=>Object.keys(z).forEach(k=>delete z[k]))};
+ return{A:A,wins:wins,of:of,one:one,lab:lab,line:line,ask:ask,claims:claims,shelf:h=>grp('h'+h,()=>ALL.filter(x=>x.h===h)),reset:reset,scopes:scopes}})();
+
+if(/uqdbg/.test(location.search))window.UNQ=UNQ,window.ALLB=ALL,window.BRD=()=>BR.all();
 /* ============ Brands: what each one does best, one against another, and where they come from ============ */
 const BR=(()=>{
  const lc=t=>t.replace(/^[A-Z](?=[a-z])/,c=>c.toLowerCase()).replace(/^bahrain/,'Bahrain');
@@ -9070,8 +9227,8 @@ const BR=(()=>{
  const pics=L=>L.length>2?PX.trio(L):L.length===2?PX.duo(L[0],L[1]):PX.pic(L[0]),metric=()=>S.sort!=='n'&&S.sort!=='az';
  const dots=L=>['S','MS','A','MW','W'].map(()=>'')&&SEA.ORD.filter(l=>L.some(b=>b.lv===l)).map(l=>SEA.ic(l)).join('');
  /* what a brand is best at, against his own average */
- const BK={l:'Lasts long',p:'Projects',c:'Compliments',v:'Versatile',val:'Good value',heat:'Loves heat'};let BT={};
- const trait=d=>{if(BT[d.s]!==undefined)return BT[d.s];const z=Object.keys(BK).map(k=>{const V=ALL.map(dm(k)[4]),m=mean(V),sd=Math.sqrt(mean(V.map(v=>(v-m)*(v-m))))||1;return[k,(avg(d.L,k)-m)/sd]}).sort((a,b)=>b[1]-a[1])[0];return BT[d.s]=z[1]>.35?BK[z[0]]:''};
+ const BK={l:'Lasts long',p:'Projects',c:'Compliments',v:'Versatile',val:'Good value',heat:'Loves heat',sw:'Sweet',fr:'Fresh'};let BT={};
+ const trait=d=>{if(BT[d.s]!==undefined)return BT[d.s];const z=Object.keys(BK).map(k=>{const V=ALL.map(dm(k)[4]),m=mean(V),sd=Math.sqrt(mean(V.map(v=>(v-m)*(v-m))))||1;return[k,(avg(d.L,k)-m)/sd]}).sort((a,b)=>b[1]-a[1])[0];return BT[d.s]=BK[z[0]]};
  const shelf=L=>'<span class="brsh n'+Math.min(4,L.length)+'">'+L.slice(0,4).map(b=>PX.pic(b)).join('')+(L.length>4?'<i>+'+(L.length-4)+'</i>':'')+'</span>';
  const cardH=x=>{const L=x.L,t=trait(x.d),s=['S','W'].filter(c=>L.some(b=>SEA.can(b,c==='S'?'Summer':'Winter')));return '<button class="brc" data-brgo="'+x.d.s+'" data-l="'+bk(x.d.n)[0].toUpperCase()+'" aria-label="'+esc(x.d.n)+', '+pl(x.n,'bottle')+'"><span class="brtp"><span><i class="t-'+x.d.tier+'"></i>'+TN[x.d.tier]+'</span><span>'+esc(x.d.ctry.replace('United Arab Emirates','UAE').replace('United States','USA').replace('United Kingdom','UK'))+'</span></span><span class="brl" style="--z:'+PX.lz(x.d.n)+'">'+(PX.logo(x.d.n)||'<b>'+esc(x.d.n)+'</b>')+'</span><b class="brbn">'+esc(x.d.n)+'</b><span class="brnm"><b>'+pl(x.n,'bottle')+'</b>'+s.map(c=>c==='S'?I.sun:I.snow).join('')+'</span>'+(metric()?'<em>'+dm(S.sort)[1]+' '+sv(S.sort,x.v)+'</em>':t?'<em>'+t+'</em>':'')+'</button>'};
  const rowH=(x,i,mx)=>'<button class="brr" data-brgo="'+x.d.s+'"><i>'+(i+1)+'</i><span class="brl">'+PX.logo(x.d.n)+'</span><span class="brt"><b>'+esc(x.d.n)+'</b><small>'+pl(x.n,'bottle')+'</small><s><u style="width:'+Math.max(4,x.v/mx*100).toFixed(0)+'%"></u></s></span><strong>'+(metric()?sv(S.sort,x.v):x.n)+'</strong></button>';
@@ -9110,9 +9267,10 @@ const BR=(()=>{
   const aw={};best.forEach(z=>(aw[z[1].k]=aw[z[1].k]||[]).push(z[0]));
   const IC={c:'<path d="M8 4v15M8 4L5 7M8 4l3 3M16 20V5M16 20l-3-3M16 20l3-3"/>',v:'<path d="M4 6l7 7M4 6v4M4 6h4M20 6l-7 7M20 6v4M20 6h-4M12 14v6"/>',a:'<path d="M4 5h16v11H10l-4 4v-4H4z"/>',o:'<path d="M6 21V4M6 5h11l-2.500 4L17 13H6"/>'},ico=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+IC[k]+'</svg>';
   const go4='<svg class="gor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>',sec=(t,x,k)=>'<div class="bsh"><h4>'+t+'</h4>'+(x?'<small>'+x+'</small>':'')+'</div>';
-  const SEAS={S:'Summer',MS:'Mostly summer',A:'All season',MW:'Mostly winter',W:'Winter'},tile=b=>{const w=m?sv(m,dm(m)[4](b)):(aw[b.k]||[])[0];return '<div class="bcd'+(w?' has':'')+'" role="button" tabindex="0" data-brb="'+b.k+'" data-kid="'+b.k+'" aria-label="'+esc(b.name)+'"><span class="bca">'+(w?esc(w):'&nbsp;')+'</span>'+PX.big(b)+'<b class="bcn">'+esc(lyShort(b))+'</b><p class="bcs">'+esc(String(b.pf&&b.pf.E||b.sum||'').replace(/\.$/,'').replace(/^./,c=>c.toUpperCase()))+'</p><span class="bcm"><span>'+SEA.ic(b.lv)+(SEAS[b.lv]||b.lv)+'</span>'+(b.rank?EMB.em(b.rs[0],b.rank):b.ov?EMB.em('O',b.ov):'')+'</span></div>'};
-  const inl=new Set(lines.flatMap(f=>f.L.map(b=>b.k))),rest=bl.filter(b=>!inl.has(b.k)),grid=A=>'<div class="bcg'+(A.length===1&&n===1?' solo':'')+'" style="--n:'+A.length+'">'+A.map(tile).join('')+'</div>';
-  const shelf4=!m&&lines.length&&(rest.length||lines.length>1)?'<div class="bshv">'+lines.map(f=>'<div class="bshg" style="--n:'+f.L.length+'"><button class="bln" data-brfam="'+f.id+'"><b>The '+esc(f.n.replace(/ line$/i,''))+' line</b><small>'+f.L.length+'</small>'+go4+'</button>'+grid(bl.filter(b=>f.L.some(x=>x.k===b.k)))+'</div>').join('')+(rest.length?'<div class="bshg" style="--n:'+rest.length+'"><div class="bln t"><b>'+(rest.length>1?'The others':'And one more')+'</b>'+(rest.length>1?'<small>'+rest.length+'</small>':'')+'</div>'+grid(rest)+'</div>':'')+'</div>':grid(bl);
+  const SEAS={S:'Summer',MS:'Mostly summer',A:'All season',MW:'Mostly winter',W:'Winter'},tile=(b,A)=>{const w=m?sv(m,dm(m)[4](b)):n>1?UNQ.lab(A,b):'';return '<div class="bcd'+(w?' has':'')+'" role="button" tabindex="0" data-brb="'+b.k+'" data-kid="'+b.k+'" aria-label="'+esc(b.name)+'"><span class="bca">'+(w?esc(w):'&nbsp;')+'</span>'+PX.big(b)+'<b class="bcn">'+esc(lyShort(b))+'</b>'+(n===1?UNQ.line(b):'')+'<p class="bcs">'+esc(String(b.pf&&b.pf.E||b.sum||'').replace(/\.$/,'').replace(/^./,c=>c.toUpperCase()))+'</p><span class="bcm"><span>'+SEA.ic(b.lv)+(SEAS[b.lv]||b.lv)+'</span>'+(b.rank?EMB.em(b.rs[0],b.rank):b.ov?EMB.em('O',b.ov):'')+'</span></div>'};
+  const LN=!m&&lines.filter(f=>f.L.length<n).find(f=>f.id===ONE.ln),lnc=!m&&n>2?lines.filter(f=>f.L.length<n):[],shown=LN?bl.filter(b=>LN.L.some(x=>x.k===b.k)):bl;
+  const grid=A=>'<div class="bcg'+(A.length===1&&n===1?' solo':'')+'" style="--n:'+A.length+'">'+A.map(b=>tile(b,A)).join('')+'</div>';
+  const shelf4=(lnc.length?'<div class="bch" role="group" aria-label="Flanker lines"><button data-brln="" aria-pressed="'+!LN+'"'+(LN?'':' class="on"')+'>All '+n+'</button>'+lnc.map(f=>'<button data-brln="'+f.id+'" aria-pressed="'+(LN===f)+'"'+(LN===f?' class="on"':'')+'>'+esc(f.n)+' line<small>'+f.L.length+'</small></button>').join('')+'</div>':'')+grid(shown)+(LN?'<button class="bln" data-brfam="'+LN.id+'"><b>See the '+esc(LN.n)+' line side by side</b>'+go4+'</button>':'');
   /* how far each thing sits from his usual bottle, most above first */
   const DF=DM.slice(1).map(z=>{const v=avg(L,z[0]),a=avg(ALL,z[0]);return{z:z,v:v,d:(v-a)*100/top(z[0])}}).sort((x,y)=>y.d-x.d),mx=Math.max(26,...DF.map(x=>Math.abs(x.d)));
   const diff='<div class="bdf"><div class="bdh"><span></span><div><em>Less</em><em>Your average</em><em>More</em></div><span></span></div>'+DF.map(x=>{const w=Math.abs(x.d)/mx*50,flat=Math.abs(x.d)<2.5;return '<div class="bdr'+(flat?' eq':x.d>0?' up':' dn')+'"><span>'+x.z[1]+'</span><div><u style="'+(x.d>0?'left:50%':'right:50%')+';width:'+Math.max(1.2,w).toFixed(1)+'%"></u></div><strong>'+sv(x.z[0],x.v)+'</strong></div>'}).join('')+'</div>';
@@ -9128,7 +9286,7 @@ const BR=(()=>{
  function versus(D){const W=['l','p','c','v','heat','val'],win=D.map(()=>[]),tie=[];W.forEach(k=>{const V=D.map(d=>avg(d.L,k)),t=Math.max(...V),i=V.indexOf(t),o=Math.max(...V.filter((_,j)=>j!==i));if(t-o<(k==='l'?.4:.25))tie.push(lc(dm(k)[1]));else win[i].push(lc(dm(k)[1]))});const mx=Math.max(...win.map(w=>w.length)),ld=win.map((w,i)=>w.length===mx?i:-1).filter(i=>i>=0),N=D.reduce((a,d)=>a+d.L.length,0);
   const head=mx&&ld.length===1?D[ld[0]].n+' comes out ahead':'Too close to call',say=win.map((w,i)=>w.length?D[i].n+' leads on '+andL(w)+'.':'').filter(Boolean).join(' ')+(tie.length?' '+(tie.length>1?'They are level on ':'Level on ')+andL(tie)+'.':'')+(D.some(d=>d.L.length===1)?' '+andL(D.filter(d=>d.L.length===1).map(d=>d.n))+(D.filter(d=>d.L.length===1).length>1?' rest':' rests')+' on a single bottle, so take that side lightly.':'');
   return '<button class="lk3 brk" data-brhome>All brands</button><div class="brvh">'+D.map((d,i)=>'<button data-brgo="'+d.s+'" class="c'+i+'"><span class="brl">'+PX.logo(d.n)+'</span><b>'+esc(d.n)+'</b><small>'+pl(d.L.length,'bottle')+'</small></button>').join('')+'</div><div class="bra"><h3>'+esc(head)+'</h3><p>'+esc(say)+'</p></div><div class="brbs vs">'+barsH(D)+'</div><div class="brx">'+(N<=16?'<button class="btn" data-kall="'+D.flatMap(d=>d.L.map(b=>b.k)).join('~')+'">Put all '+N+' bottles head to head</button>':'')+(D.length<4?'<label class="brv"><select data-brvs="'+D.map(d=>d.s).join('~')+'" aria-label="Add another brand"><option value="">Add another brand</option>'+all().filter(x=>!D.includes(x)).sort((a,b)=>bk(a.n).localeCompare(bk(b.n))).map(x=>'<option value="'+x.s+'">'+esc(x.n)+'</option>').join('')+'</select></label>':'')+'</div><div class="br2">'+D.map(d=>'<section><h4>'+esc(d.n)+'</h4><div class="brws">'+d.L.slice(0,4).map(b=>bot(b)).join('')+'</div></section>').join('')+'</div>'}
- function enter(h){const p=String(h||'').split('/')[1];const D=p?p.split('~').map(by).filter(Boolean).slice(0,4):[];ONE.d=D.length?D.map(d=>d.s).join('~'):'';if(!D.length){ONE.q='';home()}else{chrome(1);$('#brone').innerHTML=D.length===1?one(D[0]):versus(D)}}
+ function enter(h){const p=String(h||'').split('/')[1];const D=p?p.split('~').map(by).filter(Boolean).slice(0,4):[];ONE.d=D.length?D.map(d=>d.s).join('~'):'';ONE.ln='';if(!D.length){ONE.q='';home()}else{chrome(1);$('#brone').innerHTML=D.length===1?one(D[0]):versus(D)}}
  document.addEventListener('click',e=>{const x=e.target.closest&&e.target.closest('[data-brctry]');if(x){NAV.mark();run(x.dataset.brctry)}});
  const go=s=>{NAV.mark();NAV.leave();const h='origins/'+s;if(location.hash.slice(1)===h)enter(h);else location.hash=h};
  function reset(){S=DEF();ONE.q='';const i=$('#brq');i.value='';i.dispatchEvent(new Event('input'));if(ONE.d)location.hash='origins';else home()}
@@ -9136,9 +9294,14 @@ const BR=(()=>{
   if(P.brands.length&&(P.brands.length>1||!P.unk.length)){ONE.q=P.brands.length===1?t:'';const s=P.brands.slice(0,4).map(d=>d.s).join('~');S=DEF();S.q=t;return go(s)}
   S=Object.assign(DEF(),{q:t,type:P.type,sea:P.sea,ctry:P.ctry,word:P.word,sort:P.m||(P.cnt?'n':'az'),grp:P.cnt?'':'tier',asc:P.asc});const got=P.type||P.sea||P.ctry||P.word||P.m||P.cnt;S.ans=got?1:'';S.miss=P.unk.length?(got?'I read the rest, but not ':'I could not place ')+'\u201c'+P.unk.join(' ')+'\u201d as something about a brand.':got||P.bw?'':'Name a brand, a country, a note, a season or what it should be best at.';lay=P.m?'rank':lay==='map'?'cards':lay;if(ONE.d||cur!=='origins')location.hash='origins';else home();scrollTo({top:0,behavior:'instant'})}
  /* ---- the same answers inside Ask, only when the whole question is about brands ---- */
- function ask(raw){const P=parse(raw);if(P.unk.length)return '';const C=(k,t,b,a)=>'<div class="askc"><div class="askh"><span class="askk">'+k+'</span><h3>'+esc(t)+'</h3></div>'+b+'<div class="askb">'+a+'</div></div>',R5=(R)=>'<div class="brrs'+(metric()?' mv':'')+'">'+(metric()?R.filter(z=>z.n>1).concat(R.filter(z=>z.n<2)):R).slice(0,WNUM(WQ,5)).map((x,i)=>rowH(x,i,metric()?top(S.sort):Math.max(1,...R.map(z=>z.n)))).join('')+'</div>';
+ const nmz=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/&/g,' and ').replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim();
+ const ALI={'YSL':['yves saint laurent','saint laurent'],'By Kilian':['kilian'],'D&G':['d g','dolce gabbana','dolce and gabbana'],'Jean Paul Gaultier':['jpg','gaultier'],'Hugo Boss':['boss'],'Designer Shaik':['shaik','opulent shaik'],'Giorgio Armani':['armani'],'Viktor & Rolf':['viktor rolf'],'Rabanne':['paco rabanne'],'Etienne Aigner':['aigner'],'Lorenzo Pazzaglia':['pazzaglia'],'St\u00e9phane Humbert Lucas 777':['stephane humbert lucas','shl 777','shl']};
+ function tell(raw){const q=nmz(raw).match(/^(?:(?:so |ok |please )?(?:tell me (?:more )?about|talk to me about|what about|how about|everything (?:about|from)|what can you (?:say|tell me) about|what do you (?:know|think) about|what do i (?:own|have) from|what .{0,24}do i (?:own|have) from|show me|describe|about)(?: the| my)?(?: brand| house)?) (.+?)(?: as a brand| the brand| brand| the house)?$/);if(!q)return '';const d=all().find(d=>nmz(d.n).replace(/^the /,'')===q[1].replace(/^the /,'')||(ALI[d.n]||[]).includes(q[1]));if(!d)return '';const L=d.L,n=L.length;
+  return '<div class="askc"><div class="askh"><span class="askk">Brand</span><h3>'+esc(d.n)+', '+pl(n,'bottle')+'</h3></div><p class="askl">'+esc(sayOf(d))+'</p><div class="uqr">'+L.map(b=>'<div class="uqi"><button data-askopen="'+b.k+'">'+PX.pic(b)+'<span><b>'+esc(lyShort(b))+'</b><u class="uq">'+(n>1?UNQ.lab(L,b):UNQ.lab([b],b)+' <small>'+esc((UNQ.one(b)||{in:''}).in)+'</small>')+'</u></span></button></div>').join('')+'</div><div class="askb"><button class="lyb" data-brgo="'+d.s+'">Open the brand</button>'+(n>1?'<button class="lyb" data-kall="'+L.map(b=>b.k).join('~')+'">Compare '+(n===2?'both':'all '+n)+'</button>':'')+'</div></div>'}
+ const sayOf=d=>{const L=d.L;if(L.length===1)return cap1(String(L[0].pf&&L[0].pf.E||L[0].sum||'').replace(/\.$/,''))+'.';const o=DM.slice(1).map(z=>[z,avg(L,z[0])-avg(ALL,z[0])]).filter(z=>!/^(sw|fr)$/.test(z[0][0])).sort((a,b)=>b[1]-a[1]),up=o.filter(z=>z[1]>(z[0][0]==='l'?.5:.35)).slice(0,2),dn=o.slice(-1).filter(z=>z[1]<-.35),w=z=>lc(z[0][1]);return (up.length?'Above your average for '+andL(up.map(w)):'Close to your average on most things')+(dn.length?(up.length?', and below it for ':', a little below on ')+w(dn[0]):'')+'.'},cap1=t=>t.replace(/^./,c=>c.toUpperCase());
+ function ask(raw){const T1=tell(raw);if(T1)return T1;const P=parse(raw);if(P.unk.length)return '';const C=(k,t,b,a)=>'<div class="askc"><div class="askh"><span class="askk">'+k+'</span><h3>'+esc(t)+'</h3></div>'+b+'<div class="askb">'+a+'</div></div>',R5=(R)=>'<div class="brrs'+(metric()?' mv':'')+'">'+(metric()?R.filter(z=>z.n>1).concat(R.filter(z=>z.n<2)):R).slice(0,WNUM(WQ,5)).map((x,i)=>rowH(x,i,metric()?top(S.sort):Math.max(1,...R.map(z=>z.n)))).join('')+'</div>';
   if(P.brands.length>1&&P.brands.some(d=>d.L.length>1)){const D=P.brands.slice(0,4),t=document.createElement('div');t.innerHTML=versus(D);const a=$('.bra',t),bs=$('.brbs',t);return C('Brand against brand',$('h3',a).textContent,'<p class="askl">'+esc($('p',a).textContent)+'</p><div class="brvk">'+D.map((d,i)=>'<span class="c'+i+'">'+esc(d.n)+'</span>').join('')+'</div>'+bs.outerHTML,'<button class="lyb" data-brgo="'+D.map(d=>d.s).join('~')+'">Open the full comparison</button>')}
-  if(P.brands.length===1&&P.brands[0].L.length>1&&!P.m&&!P.word&&!P.sea&&!/ (how many|which|best|when|should|can) /.test(' '+norm(raw)+' ')){const d=P.brands[0],t=document.createElement('div');t.innerHTML=one(d);return C('Brand',d.n+', '+pl(d.L.length,'bottle'),'<p class="askl">'+esc($('.brs',t).textContent)+'</p>'+($('.brq',t)?$('.brq',t).outerHTML:''),'<button class="lyb" data-brgo="'+d.s+'">Open the brand</button>')}
+  if(P.brands.length===1&&P.brands[0].L.length>1&&!P.m&&!P.word&&!P.sea&&!/ (how many|which|best|when|should|can) /.test(' '+norm(raw)+' '))return tell('about '+P.brands[0].n)
   if(P.bw&&!P.brands.length){const k=S;S=Object.assign(DEF(),{type:P.type,sea:P.sea,ctry:P.ctry,word:P.word,sort:P.m||'n',asc:P.asc});const R=list(),l=line(R),h=C('Brands',l[0],'<p class="askl">'+esc(l[1])+'</p>'+R5(R),'<button class="lyb" data-brrun="'+esc(raw)+'">See all of them in Brands</button>');S=k;return h}
   return ''}
  document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;let x;
@@ -9153,11 +9316,12 @@ const BR=(()=>{
   if(x=t.closest('[data-brx]')){const D=DEF();S[x.dataset.brx]=D[x.dataset.brx];if(x.dataset.brx==='sort')S.asc=0;if(x.dataset.brx==='grp')S.gu=0;S.miss='';if(!chipsOf().length){S.ans='';$('#brq').value=''}return home()}
   if(t.closest('[data-brmin]')){S.min=S.min?0:2;return home()}
   if(t.closest('#brreset,#brqclr'))return reset();
+  if(x=t.closest('[data-brln]')){ONE.ln=x.dataset.brln;const y=scrollY,d=by(ONE.d);$('#brone').innerHTML=one(d);scrollTo({top:y,behavior:'instant'});const f=$('[data-brln].on');if(f)f.focus({preventScroll:true});return}
   if(x=t.closest('[data-brask]')){const d=by(x.dataset.brask);NAV.leave();return goView('ask',()=>ASKP.ask('tell me about '+d.n))}
   if(x=t.closest('[data-brfam]')){const f=x.dataset.brfam;NAV.leave();return goView('fragrances',()=>famGo(f))}});
  document.addEventListener('change',e=>{const t=e.target;if(t.matches('[data-brs]')){const k=t.dataset.brs;S[k]=k==='cat'?+t.value:t.value;S.miss='';if(k==='sort')S.asc=0;if(k==='grp')S.gu=1;return home()}if(t.matches('[data-brvs]')&&t.value){ONE.q='';go(t.dataset.brvs+'~'+t.value)}});
  document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(e.target.id==='brq'){e.preventDefault();run(e.target.value)}else if(e.target.matches&&e.target.matches('.brw,.brb1'))e.target.click()});
- return{panel:panel,listing:()=>!ONE.d&&lay!=='map',enter:enter,run:run,ask:ask,parse:parse,reset:reset,go:go,all:all,slug:slug,map:()=>{lay='map';home()},state:()=>S,name:h=>{const p=String(h).split('/')[1];return p?p.split('~').map(by).filter(Boolean).map(d=>d.n).join(' and '):''}}})();
+ return{panel:panel,listing:()=>!ONE.d&&lay!=='map',enter:enter,run:run,ask:ask,parse:parse,reset:reset,go:go,tell:tell,all:all,slug:slug,map:()=>{lay='map';home()},state:()=>S,name:h=>{const p=String(h).split('/')[1];return p?p.split('~').map(by).filter(Boolean).map(d=>d.n).join(' and '):''}}})();
 
 /* ============ Weather: what Manama is really like now, tonight and tomorrow, and what that means for each bottle ============
    Two free services, the second only when the first does not answer. With neither, a normal day of this month, and it says so. */
@@ -9400,7 +9564,7 @@ const PROF=(()=>{
  const statT=(b,i)=>{const f=z=>z.sx.m[i],r=rank(b,f),same=ALL.filter(z=>z!==b&&f(z)===f(b)).length,top=ALL.slice().sort((x,y)=>f(y)-f(x)||(x.ov||99)-(y.ov||99)).slice(0,3).filter(z=>z!==b).slice(0,2);return '<p>'+ord(r)+' of '+ALL.length+(same?', level with '+same+' other'+(same>1?'s':''):'')+'. Your usual is '+med()[i]+'. The top: '+top.map(z=>'<button class="lk3" data-pgo="'+z.k+'">'+esc(lyShort(z))+'</button>').join(' and ')+'.</p>'};
  const more=(t,s,h,o)=>h?'<details class="more pmo"'+(o?' open':'')+'><summary><span>'+t+(s?'<small>'+s+'</small>':'')+'</span></summary><div>'+h+'</div></details>':'';
  function html(b,X){const s=b.sx,p=b.pf||{},V=votes(b),w=s.a.map((a,i)=>1/(1+i*.42)),bi=V.v.indexOf(Math.max(...V.v)),D=SEA.D[b.k]||[];
-  return '<button class="sxx2" id="sxclose" aria-label="Close">'+I.x+'</button><div class="phero"><div class="sxph">'+PX.big(b)+'<div><button class="plg" data-kg="brand:'+b.k+'" aria-label="'+esc(b.brand)+' in Brands">'+PX.logo(b.brand)+'</button><h3>'+esc(b.name)+'</h3><p><button class="lk3" data-kg="brand:'+b.k+'">'+esc(b.brand)+'</button><button class="lk3" data-kg="org:'+b.k+'">'+esc(b.ctry)+'</button></p>'+X.note+'</div></div>'+
+  return '<button class="sxx2" id="sxclose" aria-label="Close">'+I.x+'</button><div class="phero"><div class="sxph">'+PX.big(b)+'<div><button class="plg" data-kg="brand:'+b.k+'" aria-label="'+esc(b.brand)+' in Brands">'+PX.logo(b.brand)+'</button><h3>'+esc(b.name)+'</h3><p><button class="lk3" data-kg="brand:'+b.k+'">'+esc(b.brand)+'</button><button class="lk3" data-kg="org:'+b.k+'">'+esc(b.ctry)+'</button></p>'+UNQ.line(b)+X.note+'</div></div>'+
   '<div class="pband" role="group" aria-label="Main accords, strongest first"><div class="pbar">'+s.a.map((a,i)=>'<i style="flex:'+w[i].toFixed(2)+';--ac:'+acol(a)+'"></i>').join('')+'</div><div class="pacc" data-fit>'+s.a.map((a,i)=>'<button class="n a'+(i<3?' hi':'')+'" data-sk="a" data-v="'+esc(a)+'" style="--ac:'+acol(a)+'"><i></i>'+esc(a)+'</button>').join('')+'<button class="pxt" data-pxt hidden></button></div></div>'+
   '<div class="pvib" role="group" aria-label="Vibe" data-fit>'+s.v.map(a=>'<button class="n v" data-sk="v" data-v="'+esc(a)+'">'+esc(a)+'</button>').join('')+'<button class="pxt" data-pxt hidden></button></div>'+
   '<div class="sxact top"><button class="btn ktb'+(SEL.has(b.k)?' on':'')+'" data-kt="'+b.k+'" data-lab="Compare">'+(SEL.has(b.k)?'Selected':'Compare')+'</button><button class="btn ghost" id="sxlayer" data-lym="'+b.k+'" aria-expanded="false" aria-label="Layer it">Layer</button><button class="btn ghost" data-kg="ask:'+b.k+'" aria-label="Ask about it">Ask</button><button class="btn ghost" id="sxsimilar" aria-label="Find similar">Similar</button><button class="btn ghost" data-km="'+b.k+'" aria-label="More places">More</button></div></div>'+
