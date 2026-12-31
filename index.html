@@ -2751,6 +2751,188 @@ body:not(.picking) .akt>.ocln,body:not(.picking) .akt>.hhb.hhb{display:inline-bl
 .brc.brc em{text-align:center;padding:4px 10px 13px}.brc.brc .brnm:last-child{padding-bottom:14px}
 @media(max-width:699px){.brcs.brcs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:700px){.brc.brc .brl{min-height:176px}.brc.brc px-l{max-width:224px}.brc .brbn{font-size:20px}}
+
+/* ==== v94 polish: nothing leaves its border, one look per control, calm scrolling ==== */
+#nav5.nav5,#nav5{background:linear-gradient(180deg,#0f0805,#0a0503)!important}
+.rail.rail{background:linear-gradient(180deg,#0c0604,#0c0604)}
+.con::before{transition:none}
+/* filter count lives inside its button */
+.con .cfil .fct.fct{position:absolute;right:3px;top:3px;min-width:16px;height:16px;padding:0 4px;font-size:10px;line-height:16px}
+.con:not(.typed) .cfil .fct.fct{position:static;min-width:20px;height:20px;font-size:11px;line-height:20px}
+/* what was understood: plain words carry a mark, chips carry a cross */
+.conc span.sxu{padding:0 2px 0 0;border:0;background:none;color:#d9c39c;display:inline-flex;align-items:center;gap:7px}
+.conc span.sxu::before{content:"";width:5px;height:5px;border-radius:50%;background:linear-gradient(#e39a52,#e39a52);flex:none}
+/* type and count pills give the long word more room */
+.ftabs.ftabs button,.ckt.ckt button,#brjump.byt button{white-space:nowrap}
+@media(max-width:699px){
+ .ftabs.ftabs{grid-template-columns:.78fr 1fr 1.3fr 1fr}
+ .ftabs.ftabs.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .ftabs.ftabs button{letter-spacing:0;column-gap:4px}
+ #brjump.byt{grid-template-columns:1fr 1.25fr 1fr}#brjump .brjt{padding:0 6px;gap:6px;height:40px;font-size:14px}
+ #v-cabinet .ckt.ckt{grid-template-columns:1.12fr .95fr .16fr 1fr}
+ #v-cabinet .ckt.ckt>button{grid-column:auto;letter-spacing:0;padding:0 6px}
+ #v-cabinet .ckt.ckt>button:nth-child(2){grid-column:2/4}
+ #v-cabinet .ckt.ckt>button:nth-child(4){grid-column:1}
+ #v-cabinet .ckt.ckt>button:nth-child(5){grid-column:2/5}
+ #v-cabinet .cks.cks button span{display:block;letter-spacing:0;white-space:nowrap}
+ #v-cabinet .cks.cks button span i{position:absolute;top:6px;right:6px;line-height:0}
+ /* drawers: the name and the dots each keep their own line */
+ #v-cabinet .door .nm{letter-spacing:.03em;font-size:10px;padding:0}
+ #v-cabinet .door .dots{gap:2.5px;max-width:100%;margin-top:auto;padding-top:5px;flex-wrap:nowrap}
+ #v-cabinet .door .dots i{width:4.6px;height:4.6px;flex:none}
+ #v-cabinet .door .dots i.st{box-shadow:0 0 0 1px #0d0604,0 0 0 1.8px var(--star);margin:0 1px}
+ #v-cabinet .door.sm{min-height:134px}
+ /* result cards: the score sits by the name, the words get the full width */
+ #sxres.fres .bc.sxc.sxc{grid-template-areas:"px nm mt" "px es es" "px me me";padding:12px 12px 10px 10px;align-items:start;align-content:start;gap:4px 12px}
+ #sxres.fres .bc.sxc.sxc>.nm{align-self:center;font-weight:600}
+ #sxres.fres .bc.sxc.sxc>.sxs{align-self:start;justify-items:end}
+ #sxres.fres .bc.sxc.sxc>.meta{padding-right:38px;min-height:30px;align-items:center}
+ #sxres.fres .bc.sxc.kh>.kx{top:auto;bottom:1px;right:2px;transform:none}
+ /* selects: three in a row fit their longest word */
+ #brcontrols .fpick.fpick{grid-template-columns:.86fr .92fr 1.22fr}
+ #brcontrols .fpick select{padding-left:10px;padding-right:20px;letter-spacing:0;font-size:13.5px}
+ #brcontrols .fpick label small{left:10px}
+ /* the three dot menu: what it does, then where it goes, under it */
+ .kg2 .kmi{display:grid;gap:1px;justify-content:start;align-content:center;padding-top:8px;padding-bottom:8px}
+ .kg2 .kmi span{text-align:left}
+ /* facts of a category read as rows */
+ .facts.facts{grid-template-columns:1fr}
+ .facts.facts div{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:9px 2px;text-align:right;min-height:42px}
+ .facts.facts div+div{border-left:0;border-top:1px solid rgba(240,137,90,.12)}
+ .facts.facts b{margin:0;letter-spacing:.12em;white-space:nowrap}
+ .facts.facts span{font-size:14px}
+}
+/* the tier bar never squeezes a word */
+.bar button[data-tier]{min-width:66px}
+/* occasion cards */
+.ocin>.ocal{grid-column:1/-1;margin-top:7px;padding-left:17px}
+.ocf.ocf2 span{flex:0 1 auto}
+.ocsib{-webkit-mask:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask:linear-gradient(90deg,#000 calc(100% - 28px),transparent);padding-right:26px}
+/* folding rows carry the same arrow everywhere */
+.ocd>summary::after,.ocd[open]>summary::after{content:"";flex:none;width:9px;height:9px;margin:0 4px 0 12px;border-right:1.8px solid #e2ab6d;border-bottom:1.8px solid #e2ab6d;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.ocd[open]>summary::after{transform:translateY(2px) rotate(225deg)}
+.ocd>summary{min-height:56px;padding-top:0;padding-bottom:0;color:#ffe9c6}
+.ocd{border-color:rgba(240,169,90,.36);background:linear-gradient(180deg,rgba(255,196,120,.07),rgba(18,7,3,.2))}
+/* winter is blue wherever it is chosen */
+.seg2 button.on.w{background:linear-gradient(180deg,#a5d0ff,#6ea8f2);color:#07162c}
+/* thumb sized switches */
+.seg2.sm button{height:36px}.fline .seg2.sm button{width:44px}
+.fsheet .chip{min-height:38px}
+.qclr.qclr::after,.sxu button::after{content:"";position:absolute;inset:-7px}
+/* every press answers */
+@media(prefers-reduced-motion:no-preference){.chip,.btn,.lyb,.cfil,.cgo,.clrall,.lk3,.kmi,.seg2 button,.sxu,.fpick label{transition:transform .12s,border-color .2s,background .2s,filter .2s}.chip:active,.btn:active,.lyb:active,.cfil:active,.cgo:active,.clrall:active,.lk3:active,.kmi:active,.sxu:active{transform:scale(.97);filter:brightness(1.12)}}
+:is(button,a,select,input,summary,[role=button]):focus-visible{outline:2px solid #ffd08a;outline-offset:2px}
+.qrow input:focus-visible{outline:none}.con .qrow:focus-within{border-color:#ffc27a;box-shadow:0 0 0 3px rgba(240,169,90,.2),0 10px 24px rgba(0,0,0,.32)}
+.kclr:disabled{opacity:.38;filter:saturate(.3)}
+.fsbody{overscroll-behavior:contain}
+/* reading down hides the top bar, a small pull up brings it back */
+@media(max-width:1023px){
+ .rail{transition:transform .3s cubic-bezier(.3,.7,.3,1)}
+ .con{transition:top .3s cubic-bezier(.3,.7,.3,1)}
+ .navaway:not(.docked) .rail:not(:has(input:focus)){transform:translateY(-104%)}
+ .navaway:not(.docked) .con:not(.foc){top:calc(8px + env(safe-area-inset-top,0px))}
+ #navback{min-height:44px}
+ body.backed .wrap{padding-bottom:64px}
+}
+/* winter is blue in the charts too */
+.bar .w{background:linear-gradient(90deg,#5f93ab,#3f748f);color:#f2fbff}.dot.wn,.sxleg i.wn{background:#6ea8d8!important}#sxsvg .dot.wn{fill:#6ea8d8;background:none!important}
+.tog button{height:36px;padding:0 16px;font-size:13px}.hch button{min-height:36px}
+.ocbar>.seg2:only-child{grid-column:1/-1;justify-self:center}
+.fsheet:not(.dk) #sxp{display:block!important;gap:0;margin:0}.fsheet:not(.dk) #sxp>*{margin:0}.fsheet:not(.dk) :is(#sxp>*,.fsec.fz){border-bottom:1px solid rgba(240,137,90,.14)}
+.panel .cls{width:40px;height:40px;margin:-4px 0 0}
+@media(max-width:760px){.panel .cls{margin:-6px 2px 0 0}}
+/* what he picked folds to one line while he reads */
+@media(max-width:1023px){
+ .tray .tra{transition:max-height .28s,opacity .2s;max-height:90px}
+ .navaway #dock .tray:not(:has(.trp)):not(:focus-within){gap:0}
+ .navaway #dock .tray:not(:has(.trp)):not(:focus-within) :is(.tra,.trhint){max-height:0;opacity:0;overflow:hidden;pointer-events:none;margin:0}
+ .navaway.docked .rail:not(:has(input:focus)){transform:translateY(-104%)}
+ .navaway.docked .con:not(.foc){top:calc(8px + env(safe-area-inset-top,0px))}
+}
+.toast{width:max-content;max-width:calc(100vw - 28px)}
+#brsheet.fsheet:not(.dk) .fsbody{display:flex;flex-direction:column}#brsheet.fsheet:not(.dk) .fsbody>*{flex:none}#brsheet.fsheet:not(.dk) .fsec:has([data-brf^="sea"]){order:-1}
+@media(min-width:700px) and (max-width:1023px){
+ #sxres.fres .bc.sxc.sxc{grid-template-areas:"px nm mt" "px es es" "px me me";padding:12px 12px 10px 10px;align-items:start;align-content:start;gap:4px 12px}
+ #sxres.fres .bc.sxc.sxc>.nm{align-self:center;font-weight:600}#sxres.fres .bc.sxc.sxc>.sxs{align-self:start;justify-items:end}
+ #sxres.fres .bc.sxc.sxc>.meta{padding-right:38px;min-height:30px;align-items:center}#sxres.fres .bc.sxc.kh>.kx{top:auto;bottom:1px;right:2px;transform:none}
+ #ocview .ocbar.ocbar:has(>.chip,>.cfil){display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}#ocview .ocbar.ocbar>.seg2{grid-column:1/-1;display:flex}#ocview .ocbar.ocbar>.seg2>button{flex:1;justify-content:center}
+}
+@media(max-width:375px){
+ .fline .seg2.sm button{width:38px}#frtools.fline{gap:6px}#frtools #fcol.lk3{padding:0 9px;gap:5px;font-size:13px}#fsum,#sxsum{white-space:nowrap}
+ .ocim.duoim px-b.duo{--w:84px}.rail .sndb{margin-left:auto}
+}
+
+/* ==== v94 inside a brand: one order, three text sizes, one meaning per shape ==== */
+.bsh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:30px 0 14px;padding-bottom:9px;border-bottom:1px solid rgba(240,169,90,.26)}
+.bsh h4,.bsh h4:first-child{margin:0;font:500 21px/1.2 var(--serif);color:#ffe9c6;letter-spacing:.01em}.bsh small{font:500 13.5px var(--sans);color:#a9957a;white-space:nowrap}
+.brh3 .brsay{width:100%;margin:12px 0 0;padding-top:12px;border-top:1px solid rgba(240,169,90,.2);font:400 16px/1.5 var(--sans);color:#ecdcc0;text-align:center}
+.btl{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);margin:12px 0 0;border:1px solid rgba(240,169,90,.42);border-radius:16px;overflow:hidden;background:linear-gradient(180deg,rgba(62,32,16,.7),rgba(32,16,9,.7))}
+.btl>*{position:relative;display:grid;justify-items:center;align-content:center;gap:5px;min-height:60px;padding:8px 4px;color:#f3dfbb;font:500 13.5px/1.15 var(--sans);text-align:center;cursor:pointer}
+.btl>*+*{border-left:1px solid rgba(240,169,90,.2)}.btl svg{width:19px;height:19px;color:#e2ab6d}.btl select{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
+.btl>*:first-child{background:linear-gradient(180deg,rgba(240,169,90,.2),rgba(240,169,90,.07));color:#ffe9c6}.btl>*:hover{background:rgba(240,169,90,.16)}
+/* a line is the heading of its own bottles */
+.bln{display:flex;align-items:center;gap:9px;width:100%;margin:20px 0 11px;min-height:32px;text-align:left}.bsh+.bln{margin-top:0}
+.bln b{font:500 15.5px var(--sans);color:#f0c78c}.bln small{min-width:22px;height:22px;padding:0 6px;border-radius:99px;display:grid;place-items:center;font:600 12px var(--sans);color:#e9cfa2;background:rgba(240,169,90,.15)}.bln .gor{margin-left:auto}
+.gor{width:17px;height:17px;color:#d9a667;flex:none}
+/* a bottle: why it matters, the bottle, its name, its smell, when */
+.bcg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.bcd{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:12px 12px 11px;border-radius:16px;border:1px solid rgba(240,169,90,.24);background:radial-gradient(74% 46% at 50% 33%,rgba(255,190,110,.17),transparent),linear-gradient(180deg,rgba(46,23,13,.72),rgba(16,8,5,.8));cursor:pointer;transition:border-color .2s,transform .15s}
+.bcd.has{border-color:rgba(240,169,90,.5)}.bcd:hover{border-color:#f0a95a}.bcd:active{transform:scale(.985)}
+.bca{height:18px;font:600 12.5px/18px var(--sans);color:#ffcf8b;max-width:calc(100% - 44px);white-space:nowrap}
+.bcd px-b{--w:112px;margin:8px auto 11px}
+.bcn{font:500 17px/1.22 var(--serif);color:#ffeccd}
+.bcs{margin:5px 0 10px;font:italic 400 14px/1.38 var(--serif);color:#cbb288;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.bcm{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:8px;min-height:30px;font:400 13px var(--sans);color:#b9a585}.bcm>span{display:inline-flex;align-items:center;gap:5px}.bcm .emb{width:28px;height:28px}
+.bcd .kx{top:4px;right:3px;bottom:auto;transform:none}
+.bcg.solo{grid-template-columns:1fr}.bcg.solo .bcd{display:grid;grid-template-columns:auto minmax(0,1fr);justify-items:start;text-align:left;column-gap:16px;align-content:center}.solo .bca{display:none}.solo .bcd px-b{grid-row:1/4;margin:0}.solo .bcn{align-self:end;font-size:20px}.solo .bcm{align-self:start;margin:0}
+/* how it differs: the middle line is him */
+.b94 .bsh{margin-top:32px}.b94>section{min-width:0}.b94 .brcd{margin:0;padding:14px 14px 12px}
+.bdf{display:grid;gap:0}.bdh,.bdr{display:grid;grid-template-columns:92px minmax(0,1fr) 40px;gap:12px;align-items:center}
+.bdh div{display:flex;justify-content:space-between}.bdh em{font:400 12.5px var(--sans);color:#a9957a}.bdh{padding-bottom:7px}
+.bdr{min-height:33px;font:400 14.5px var(--sans);color:#dcc7a2}.bdr>div{position:relative;height:100%;min-height:33px;background:linear-gradient(90deg,transparent calc(50% - .5px),rgba(255,233,198,.42) calc(50% - .5px),rgba(255,233,198,.42) calc(50% + .5px),transparent calc(50% + .5px))}
+.bdr u{position:absolute;top:50%;height:9px;margin-top:-4.5px;text-decoration:none}.bdr.up u{border-radius:0 5px 5px 0;background:linear-gradient(90deg,#b9692d,#f6bd78)}.bdr.dn u{border-radius:5px 0 0 5px;background:linear-gradient(270deg,#4a6d78,#8db6bf)}.bdr.eq u{background:linear-gradient(#a08d72,#a08d72);border-radius:3px}
+.bdr strong{font:500 14.5px var(--sans);color:#f3e4c8;text-align:right}.bdr.eq span,.bdr.eq strong{color:#a9957a}
+/* places: a row that goes somewhere always ends in the same arrow */
+.bsl.bsl{padding:4px 14px}.bst{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;min-height:58px;padding:8px 0;text-align:left}.bst+.bst{border-top:1px solid rgba(240,169,90,.13)}
+.bst b{display:block;font:500 15.5px/1.25 var(--sans);color:#f6e6c8}.bst small{display:block;margin-top:2px;font:400 13.5px/1.3 var(--sans);color:#b9a585}
+.bno{font:400 23px/1 var(--serif);font-style:normal;color:#f0a95a;text-align:center}.bem{display:grid;place-items:center}.bem .emb{width:32px;height:32px}
+.bsl h5{margin:0;padding:15px 0 5px;border-top:1px solid rgba(240,169,90,.26);font:600 13.5px var(--sans);color:#f0c78c}
+@media(min-width:700px){.bcg{grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:12px}.bcd px-b{--w:128px}.btl{max-width:620px;margin-left:auto;margin-right:auto}}
+@media(min-width:900px){.br2.b94{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 26px}}
+@media(max-width:899px){.br2.b94{display:block}}
+.bcd>.kx{position:absolute;top:3px;right:2px;bottom:auto;left:auto;margin:0;transform:none}.bcs{-webkit-line-clamp:4}
+@media(max-width:699px){
+ .bcg:not(.solo)>.bcd:last-child:nth-child(odd){grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr);justify-items:start;text-align:left;column-gap:16px;align-content:center;padding-right:40px}
+ .bcg:not(.solo)>.bcd:last-child:nth-child(odd) px-b{grid-column:1;grid-row:1/5;margin:0;--w:96px}.bcg:not(.solo)>.bcd:last-child:nth-child(odd)>.bca{max-width:none;align-self:end}.bcg:not(.solo)>.bcd:last-child:nth-child(odd):not(.has)>.bca{display:none}
+ .bcg:not(.solo)>.bcd:last-child:nth-child(odd) .bcm{margin-top:0}.bcg:not(.solo)>.bcd:last-child:nth-child(odd):not(.has) .bcn{align-self:end}
+}
+.solo .bcd{padding-right:40px}.solo .bcd px-b{--w:112px}
+.bcg:not(.solo) .bca{align-self:flex-start;text-align:left;max-width:calc(100% - 30px);letter-spacing:0}.bcs.bcs{-webkit-line-clamp:unset;display:block}
+@media(max-width:1023px){.lyc.lyc{transition:border-color .2s;transform:none!important;will-change:auto;filter:none;animation:none}}
+
+/* ==== v94 one voice for headings: section, label, nothing else ==== */
+#cmres .lab.lab,#lypick .lyrich>.lab.lab,.lyrich>.lab.lab,#nums~.lab.lab,#v-numbers .lab.lab,.ocres .goh4.goh4,#ocview .goh4,.brg.brg,.adt h3,#v-numbers h3.inh,.goq h3,.panel .lab.lab,.ocnx .lab.lab{font:500 21px/1.25 var(--serif);letter-spacing:.005em;text-transform:none;color:#ffe9c6}
+#cmres .lab.lab,.lyrich>.lab.lab,#v-numbers>*>.lab.lab{margin:28px 0 12px;padding-bottom:9px;border-bottom:1px solid rgba(240,169,90,.26)}
+#cmres>.lab.lab:first-child,.lyrich>.lab.lab:first-child{margin-top:6px}
+.panel .lab.lab{text-align:left!important;margin-bottom:10px}.panel .blh .lab.lab{margin:0}
+.askk.askk,.lyrk.lyrk,.ock .lbd,.card h5:not(.pyt h5),.facts.facts b,.lyo.lyo,.kg2 h4,.kmt,.kgh{letter-spacing:.015em;text-transform:none;font-size:13px;font-weight:600}
+.akel.akel{font:600 14px var(--sans);color:#e0c08d}
+.btn.btn{text-transform:none;letter-spacing:.01em;font-size:15px}
+.fsheet .btn.btn{letter-spacing:.005em}
+/* capitals stay where they are engraved: the cabinet, the plaques and the Top 10 */
+:is(#v-ask,#v-layer,#v-occasions,.fsheet,.panel,#sxmapc) :is(em,small,summary,label,.lab,.lyvd,.nbn b,.yes b,.fam small){text-transform:none!important;letter-spacing:.01em!important}
+.lyvd.lyvd{font-size:13.5px}.lyvd.big.big{font-size:15px}
+:is(.lybt,.lystory,.lyocc,.lybest,.lylay) em,.yes b,.lyts .lab.lab,.lymore .lab.lab,.nbn b,.fam small,#sxmapc label{font-size:12.8px!important}.lymore summary{font-size:15px!important}
+.kml .lab.lab{font:600 14.5px var(--sans);color:#f0c78c}
+.bsh+.bshv>.bshg:first-child>.bln{margin-top:0}
+@media(min-width:1000px){
+ .bshv{display:flex;flex-wrap:wrap;align-items:flex-start;gap:22px 34px}.bshg{flex:0 1 calc(var(--n)*214px);min-width:min(100%,calc(var(--n)*158px))}.bshg>.bln.bln{margin-top:0}
+ .bshg>.bcg:not(.solo){grid-template-columns:repeat(min(var(--n),7),minmax(0,1fr))}.bshg>.bcg:not(.solo){grid-template-columns:repeat(var(--n),minmax(0,1fr))}.bsh+.bcg:not(.solo){grid-template-columns:repeat(auto-fill,minmax(178px,214px))}
+}
+#v-ask .askc em{font-size:13px!important}
+@media(max-width:375px){.bcg .bca{font-size:11.6px}.rail-in .brand{margin-right:auto}.kact button span,.kact button{font-size:12.4px}}
+
+body:has(#drawer.on,#sxmodal.on,.fsheet.on:not(.dk)) .dk .fsbody{overflow:hidden}
 /* ==== v82, Layer for */
 .gi{width:20px;height:20px;flex:none}.k1{color:#f0b878}.k2{color:#7fd0c4}.gch{width:16px;height:16px;flex:none;color:#cdb088;transition:transform .2s}
 #gomain{margin:16px 0 0}.gocon{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
@@ -2870,7 +3052,7 @@ body:not(.picking) .akt>.ocln,body:not(.picking) .akt>.hhb.hhb{display:inline-bl
 <div class="fsheet" id="sxsheet" role="dialog" aria-modal="true" aria-label="Filters"><div class="fsscrim" data-close></div><div class="fspanel"><div class="fshd"><h3>Filters</h3><button class="sxx2" data-close aria-label="Close"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="fsbody">
 <div class="fxn" id="sxsw"><div class="seg2 sm" id="sxtap" role="group" aria-label="What you pick"><button class="on" data-v="inc"><span>Should be</span></button><button data-v="exc"><span>Should not be</span></button></div></div><div id="ffp"></div><div class="fsw"><div class="seg2 sm" id="sxmode" role="group" aria-label="How many must match"><button class="on" data-v="all">Match all</button><button data-v="any">Match any</button></div></div>
 <div class="sxpanels" id="sxp"></div><div class="fsec"><h4>Category</h4><select class="fsel" id="fcat2" aria-label="Filter by category"></select></div><div class="fsec"><h4>Brand</h4><select class="fsel" id="fbrand" aria-label="Filter by brand"></select></div><div class="fsec"><h4>Country</h4><select class="fsel" id="fctry" aria-label="Filter by country"></select></div><div hidden id="fc-hi"></div>
-</div><div class="fsft"><button class="btn ghost kclr" id="sxfclear">Clear all</button><button class="btn" id="sxfshow">Show results</button></div></div></div>
+</div><div class="fsft"><button class="btn ghost kclr" id="sxfclear">Clear filters</button><button class="btn" id="sxfshow">Show results</button></div></div></div>
 <div class="rhead" id="frhead">
 <div class="askw" id="sxask" style="display:none"></div>
 
@@ -4910,7 +5092,7 @@ const SMART=(()=>{const CDN='https://cdn.jsdelivr.net/npm/@huggingface/transform
   "await ex(['warm up'],{pooling:'mean',normalize:true});self.postMessage({ready:1});return}"+
   "const o=await ex(d.texts,{pooling:'mean',normalize:true});const a=new Float32Array(o.data);self.postMessage({id:d.id,data:a},[a.buffer])}catch(err){self.postMessage({id:d.id,err:String(err&&err.message||err)})}};";
  function embed(texts){return new Promise((res,rej)=>{const id=++seq;waits[id]={res,rej};W.postMessage({id,texts})})}
- async function loadVec(){const r=await fetch(base()+'smart/vectors.bin?v=93',{cache:'no-cache'});if(!r.ok)throw new Error('vectors '+r.status);const buf=await r.arrayBuffer();
+ async function loadVec(){const r=await fetch(base()+'smart/vectors.bin?v=94',{cache:'no-cache'});if(!r.ok)throw new Error('vectors '+r.status);const buf=await r.arrayBuffer();
   const hl=new DataView(buf).getUint32(0,true),head=JSON.parse(new TextDecoder().decode(new Uint8Array(buf,4,hl))),D=head.dims,off=4+hl;
   const nf=head.nf||1,ne=head.ne||0,T=head.na+head.nb*nf+ne;V={na:head.na,nb:head.nb,nf:nf,ne:ne,el:head.el||[],D:D,keys:head.keys,sc:new Float32Array(buf.slice(off,off+T*4)),q:new Int8Array(buf,off+T*4,T*D)};
   ALI=NLU.aliases().map(a=>a.txt);okA=head.ahash===NLU.ahash()&&ALI.length===head.na}
@@ -7145,7 +7327,7 @@ const TI={c:'<path d="M8 20V5M4.500 8.500L8 5l3.500 3.500M16 4v15M12.500 15.500L
   if(S.pan==='ask')return '<div class="tras"><div class="trai"><input id="traq" type="text" enterkeyhint="go" autocomplete="off" placeholder="'+(S.ids.length>1?'Ask anything about these '+S.ids.length:'Ask anything about it')+'" aria-label="Ask about what you picked"><button class="cgo" data-traskgo aria-label="Ask"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M12 5.5l6.5 6.5-6.5 6.5"/></svg></button></div><div class="trc">'+(S.ids.length>1?Q2.slice(0,S.ids.length===2?7:6):Q1).map(q=>'<button data-trq="'+esc(q[1])+'">'+q[0]+'</button>').join('')+'</div><button class="trow1" data-tracm>Open in Ask, with more questions</button></div>';
   if(S.pan==='lay'){const m=S.ids.length,R=solo()&&m>1?pairs().slice(0,4):[],here=cur==='layer'&&LS.bs.length>0,w=m===1?'it':'these';return '<div class="trly"><div class="trw">'+[['go',here?'Add to this layer':'Open in Layer',here?'Next to what is already there':'Take '+w+' to the Layer page'],['more','Layer with others','Choose more bottles or combos'],['match','Find the match',m===1?'What goes best with it':'One bottle that suits all of them']].concat(solo()&&m<3?[['for',m===1?'Blend it for':'What they do together',m===1?'An occasion, season, vibe or smell':'Where this pair works']]:[]).map(x=>x[0]==='match'&&!solo()?'':'<button data-trw="'+x[0]+'"><b>'+x[1]+'</b><small>'+x[2]+'</small></button>').join('')+'</div>'+(R.length?'<p>Or layer them together, best pair first</p>'+R.map(r=>'<button data-trpr="'+r.A.k+'+'+r.B.k+'">'+PX.of(r.A.k+'+'+r.B.k)+'<span><b>'+esc(lyShort(r.A)+' + '+lyShort(r.B))+'</b></span><strong>'+Math.round(r.s)+'</strong></button>').join(''):'')+'</div>'}return ''}
  function dock(){let d=$('#dock');if(!d){d=document.createElement('div');d.id='dock';document.body.appendChild(d)}
-  const n=S.ids.length,had=cur==='compare'&&!dr.classList.contains('on')?CMP.sides().length:0,tot=new Set((had?CMP.sides():[]).concat(S.ids)).size,b=NAV.label();
+  const n=S.ids.length,had=cur==='compare'&&!dr.classList.contains('on')?CMP.sides().length:0,tot=new Set((had?CMP.sides():[]).concat(S.ids)).size,b=(l=>l===({fragrances:'Fragrances',origins:'Brands',occasions:'Occasions',cabinet:'Cabinet'})[cur]?'':l)(NAV.label());
   if(!n)S.pan='';d.className=(b?'bk ':'')+(n||S.pick?'on':'');document.body.classList.toggle('docked',!!n||!!S.pick);document.body.classList.toggle('backed',!!b);
   const f=document.activeElement&&document.activeElement.id;if((f==='trby'||f==='traq')&&n){const c=$('#trn');if(c)c.textContent=n+' picked';return}
   const X='<button class="trq" data-trout aria-label="Close and unpick everything">'+I.x+'</button>',ab=(k,i,l,at,off)=>'<button class="trab'+(S.pan===k?' on':'')+'" '+at+(off?' disabled':'')+'><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round">'+TI[i]+'</svg><span>'+l+'</span></button>';
@@ -7599,7 +7781,7 @@ const OCC=(()=>{
  const catOf=b=>b.h+' \u00b7 '+esc(b.hn);
  const KIN={'By Kilian Smoking Hot':['French Avenue Veneno','Veneno is its dupe, sweeter and darker'],'By Kilian Black Phantom':['French Avenue Spectre Wraith','Spectre Wraith is its dupe, drier and earthier']},kin=b=>KIN[b.name]&&ALL.some(x=>x.name===KIN[b.name][0])?'<p class="ocal">'+KIN[b.name][1]+'</p>':'';
  function rowH(f,i,k0){const b=f.b,k=String(k0||'').replace('+',''),nos=/\+/.test(k0||'');const al=k==='sub'?(homeOf(S.s,S.g)[b.k]||[]).slice(1).filter(z=>z.m).slice(0,2).map(z=>G(S.g).subs.find(x=>x.id===z.x).n):[];return '<div class="ocr" data-kid="'+b.k+'" role="button" tabindex="0" data-ocb="'+b.k+'"><span class="ocn">'+i+'</span>'+PX.pic(b)+'<div class="ocx"><b>'+esc(b.name)+rk(b)+'</b><small>'+((!nos||b.lv.length>1)&&k!=='season'?sI(b.lv,b):'')+(k==='cat'?'':catOf(b)+' \u00b7 ')+TN[b.tier]+(own(b,G(S.g))?' \u00b7 <u>your pick</u>':'')+'</small><p>'+esc((b.pf&&b.pf.E||'').replace(/^./,c=>c.toUpperCase()))+'</p>'+(hitch(f)?'<p class="occat">'+esc(hitch(f))+'</p>':'')+kin(b)+(two(b)?'<p class="ocal">You also wear it in '+SN[oth(b)].toLowerCase()+'</p>':'')+(al.length?'<p class="ocal">Also '+esc(al.join(', ').toLowerCase())+'</p>':'')+'</div>'+ring(f.v)+'</div>'}
- function pickH(f){const b=f.b;f.g=G(S.g);const h=hitch(f);return '<article class="ocpk" data-kid="'+b.k+'"><button class="ocim" data-ocb="'+b.k+'" aria-label="'+esc(b.name)+', full profile">'+PX.big(b)+'</button><div class="ocin"><div class="ock"><span>'+(nf()?'Best fit with your filters':'Best fit')+'</span>'+ring(f.v)+'</div><button class="ocnm" data-ocb="'+b.k+'">'+esc(b.name)+rk(b)+'</button><small class="occ1">'+catOf(b)+' \u00b7 '+where(b.h)+'</small><ul>'+whys(f).map(w=>'<li>'+esc(w)+'</li>').join('')+'</ul>'+kin(b)+(h?'<p class="occat">'+esc(h)+'</p>':'')+'<div class="ocf"><span><b>'+spr(f)+'</b> sprays</span><span><b>'+esc(hrs(b))+'</b> '+(/(\d|plus)$/.test(hrs(b))?'hours':'')+'</span><span><b>'+vol(b.sx.m[0]).replace(/^./,c=>c.toUpperCase())+'</b></span></div></div></article>'}
+ function pickH(f){const b=f.b;f.g=G(S.g);const h=hitch(f);return '<article class="ocpk" data-kid="'+b.k+'"><button class="ocim" data-ocb="'+b.k+'" aria-label="'+esc(b.name)+', full profile">'+PX.big(b)+'</button><div class="ocin"><div class="ock"><span>'+(nf()?'Best fit with your filters':'Best fit')+'</span>'+ring(f.v)+'</div><button class="ocnm" data-ocb="'+b.k+'">'+esc(b.name)+rk(b)+'</button><small class="occ1">'+catOf(b)+'<br>'+where(b.h)+'</small><ul>'+whys(f).map(w=>'<li>'+esc(w)+'</li>').join('')+'</ul>'+kin(b)+(h?'<p class="occat">'+esc(h)+'</p>':'')+'<div class="ocf"><span><b>'+spr(f)+'</b> sprays</span><span><b>'+esc(hrs(b))+'</b> '+(/(\d|plus)$/.test(hrs(b))?'hours':'')+'</span><span><b>'+vol(b.sx.m[0]).replace(/^./,c=>c.toUpperCase())+'</b></span></div></div></article>'}
  /* both seasons on one page get a winner each */
  const fair=(L,n)=>{if(!mixed())return L.slice(0,n);const Q=['S','A','W'].map(c=>L.filter(f=>f.b.sc===c)),o=[];for(let r=0;o.length<n&&r<n;r++)Q.map(q=>q[r]).filter(Boolean).sort((p,q)=>q.v-p.v).forEach(f=>{if(o.length<n)o.push(f)});return o.sort((p,q)=>q.v-p.v)};
  function pairH(L){const P3=['S','W','A'].map(c=>L.find(f=>f.b.sc===c)).filter(Boolean);if(P3.length<2)return pickH(L[0]);return '<div class="ocpr n'+P3.length+'">'+P3.map(f=>{const b=f.b,h=hitch(f);f.g=G(S.g);return '<article class="ocpc '+b.sc+'" data-kid="'+b.k+'"><div class="ock"><span>'+si(b.sc)+(b.sc==='A'?'Best all season':'Best in '+SEA.NM[b.sc])+'</span></div><button class="ocim" data-ocb="'+b.k+'" aria-label="'+esc(b.name)+', full profile">'+PX.big(b)+'</button><button class="ocnm" data-ocb="'+b.k+'">'+esc(lyShort(b))+'</button><small class="occ1">'+catOf(b)+'</small><div class="ocpm">'+ring(f.v)+rk(b)+'</div><p>'+esc(whys(f)[0])+'</p>'+(h?'<p class="occat">'+esc(h)+'</p>':'')+'<div class="ocf"><span><b>'+spr(f)+'</b> sprays</span><span><b>'+esc(hrs(b))+'</b> '+(/(\d|plus)$/.test(hrs(b))?'hours':'')+'</span></div></article>'}).join('')+'</div>'}
@@ -7647,7 +7829,7 @@ const OCC=(()=>{
  function render(keep){const v=$('#ocview');if(!v)return;const inG=!!S.g;setTimeout(()=>FLOW.sync('occasions'),0);$('#ochome').hidden=inG;v.innerHTML=inG?page():'';if(!inG){$('#ocsea').innerHTML=seaSeg();OCW.put();FILT.sync();$('#ocdoors').innerHTML=home();place();PK.season=S.s==='B'?'Both':SN[S.s];moments()}else{const a=$('.ocsib .on',v),b=$('.ocsib',v);if(a)b.scrollLeft=a.offsetLeft-(b.clientWidth-a.offsetWidth)/2}}
  function moments(){const m=$('#moments');if(!m)return;const gs=groups(S.s);if(PK.moment!=='any'&&!gs.some(g=>g.id===PK.moment))PK.moment='any';m.innerHTML=[{id:'any',n:'Anything'}].concat(gs).map(g=>'<button class="chip'+(PK.moment===g.id?' on':'')+'" data-m="'+g.id+'">'+esc(g.n)+'</button>').join('')}
  const pool=()=>{const gs=PK.moment==='any'?groups(S.s):[G(PK.moment)],seen={},o=[];gs.forEach(g=>list(all(S.s,g.id)).slice(0,PK.strong?10:200).forEach(f=>{if(!seen[f.b.k]){seen[f.b.k]=1;o.push({name:f.b.name,h:f.b.h,m:g.n})}}));return o};
- function say(t){if(MIND.kind(t)==='event'&&(MIND.read(t).pl||MIND.read(t).ng.length))return ROUTE.open('ask',t);const c=PLAN.chain(t);if(c)return PLAN.go(c.st,c.s||S.s);const p=parse(t);if(!p||!p.g){if(p){toast('Pick an occasion first, then those filters apply');S.f=p.f;S.no=p.no;S.note=p.note}else return ROUTE.open('ask',t);if(p)goTo(p.s||S.s,'casual','',1);return}
+ function say(t){if(MIND.kind(t)==='event'&&(MIND.read(t).pl||MIND.read(t).ng.length))return ROUTE.open('ask',t);const c=PLAN.chain(t);if(c)return PLAN.go(c.st,c.s||S.s);const p=parse(t);if(!p||!p.g){if(p){toast('No occasion named, so here is Casual');S.f=p.f;S.no=p.no;S.note=p.note}else return ROUTE.open('ask',t);if(p)goTo(p.s||S.s,'casual','',1);return}
   clearF();S.f=p.f;S.no=p.no;S.note=p.note;const g=G(p.g),x=p.x&&g.subs.find(z=>z.id===p.x),o=x&&x.s||g.s;let s=p.s||S.s;if(o&&s!=='B'&&s!==o)s=o;goTo(s,p.g,p.x,1);if(!cur0().L.length&&nf()){S.wide=true;if(cur0().L.length)return render();S.note=[];if(!cur0().L.length)clearF();render();toast('Nothing had all of that, so I loosened it')}}
  /* the occasions a bottle belongs to, best first */
  const sk=b=>b.sc==='A'?'B':b.sc;
@@ -8604,15 +8786,15 @@ const FILT=(()=>{
   const w=$('#ocwhere');if(w)w.innerHTML=O.pl||O.mo>=0?(x=>'<span>'+esc(pn(O.pl||'Manama')+(O.mo>=0?' in '+MN[O.mo]:' now'))+', usually '+x.hi+'\u00b0 by day and '+x.lo+'\u00b0 at night</span>')(temp(O.pl,O.mo)):''}
  const opt=(v,t,c)=>'<option value="'+esc(v)+'"'+(String(c)===String(v)?' selected':'')+'>'+esc(t)+'</option>',sel=(k,l,h)=>'<label><small>'+l+'</small><select data-ffs="'+k+'">'+h+'</select></label>';
  const pool=()=>ALL.filter(b=>pass(st(),b));
- function draw(keep){const m=$('#fxsh'),b=$('.fsbody',m),y=b.scrollTop,s=st(),L=W==='ask'?A:O,ask=W==='ask';$('h3',m).textContent=ask?'Filter the answers':'Filter the occasions';
+ function draw(keep){const m=$('#fxsh'),b=$('.fsbody',m),y=b.scrollTop,s=st(),L=W==='ask'?A:O,ask=W==='ask';$('h3',m).textContent='Filters';
   let h='<div class="fsec"><h4>'+(ask?'Occasion':'Place and month')+'</h4><div class="fpick fx2">'+sel('pl','Place',opt('','Bahrain',L.pl)+PL().map(p=>opt(p,pn(p),L.pl)).join(''))+sel('mo','Month',opt(-1,'Now',L.mo)+MN.map((x,i)=>opt(i,x,L.mo)).join(''))+(ask?sel('tm','Time',opt('','Any',A.tm)+opt('D','Day',A.tm)+opt('N','Night',A.tm))+sel('oc','Occasion',opt('','Any',A.oc)+OCC.T.map(g=>'<optgroup label="'+esc(g.n)+'">'+opt(g.id,g.n+', any kind',A.oc)+g.subs.map(x=>opt(g.id+'.'+x.id,x.n,A.oc)).join('')+'</optgroup>').join('')):'')+'</div></div>';
   h+='<div class="fxn"><div class="seg2 sm" role="group" aria-label="What you pick"><button class="'+(neg?'':'on')+'" data-ffn="0">Should be'+swn(Object.values(s.f).reduce((t,a)=>t+a.length,0)+s.note.length)+'</button><button class="'+(neg?'on':'')+'" data-ffn="1">Should not be'+swn(s.no.length,1)+'</button></div></div>';h=h.replace(/(.*?<\/div><\/div>)(<div class="fxn">.*)/s,'$2$1');
   const ORD=ask?['st','acc','loud','last','mood','sw','feel','fx','tier','mine']:['loud','last','acc','mood','st','sw','feel','fx','tier','mine'],wh=h.lastIndexOf('<div class="fsec"><h4>'+(ask?'Occasion':'Place and month')),WH=ask?'':h.slice(wh);if(!ask)h=h.slice(0,wh);h+=ORD.map(k=>FD.find(d=>d.k===k)).map(d=>(d.k==='sw'?WH:'')+'<div class="fsec"><h4>'+({st:'Season',loud:'Strength',last:'Longevity',tier:'Type',mine:'Your picks'}[d.k]||d.n)+'</h4><div class="chips wr">'+d.o.map(o=>{const c=ALL.filter(b=>pass(s,b,d.k)&&o[1](b)).length,i=has(s,d.k,o[0]),x=nhas(s,d.k,o[0]);return '<button class="chip'+(i?' on':'')+(x?' off':'')+(c||i||x?'':' zero')+'" data-fff="'+d.k+'|'+esc(o[0])+'" aria-pressed="'+(i||x)+'">'+o[0]+' <small>'+c+'</small></button>'}).join('')+'</div></div>').join('');
   const N={};ALL.forEach(b=>b.sx.t.concat(b.sx.h,b.sx.b).forEach(x=>N[x]=(N[x]||0)+1));const q=norm(nq),NL=Object.keys(N).filter(x=>s.note.includes(x)||nhas(s,'note',x)||(q?norm(x).includes(q):N[x]>=14)).sort((x,z)=>(s.note.includes(z)?1:0)-(s.note.includes(x)?1:0)||N[z]-N[x]).slice(0,24);
   h+='<div class="fsec"><h4>Notes</h4><div class="fq sm"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.500-3.500"/></svg><input id="ffq" type="search" placeholder="Find a note" autocomplete="off" value="'+esc(nq)+'" aria-label="Find a note"></div><div class="chips wr" style="margin-top:10px">'+(NL.map(x=>'<button class="chip sxch'+(s.note.includes(x)?' on':nhas(s,'note',x)?' off':'')+'" data-fft="'+esc(x)+'">'+nicon(x)+esc(x)+'<small>'+N[x]+'</small></button>').join('')||'<span class="sxnone">No note by that name</span>')+'</div></div>';
   const bc={};ALL.forEach(b=>bc[b.brand]=(bc[b.brand]||0)+1);h+='<div class="fsec"><h4>Only from</h4><div class="fpick fx2">'+sel('h','Category',opt(0,'Any',s.h||0)+HS.map(z=>opt(z.n,z.n+' '+z.name,s.h||0)).join(''))+sel('brand','Brand',opt('','Any',s.brand||'')+Object.keys(bc).sort((x,z)=>x.localeCompare(z)).map(z=>opt(z,z+' ('+bc[z]+')',s.brand||'')).join(''))+(c=>sel('ctry','Country',opt('','Any',s.ctry||'')+Object.keys(c).sort((x,z)=>c[z]-c[x]).map(z=>opt(z,z+' ('+c[z]+')',s.ctry||'')).join('')))(ALL.reduce((c,b)=>(c[b.ctry]=(c[b.ctry]||0)+1,c),{}))+'</div></div>';
-  b.innerHTML=h;b.scrollTop=keep?y:0;const c=pool().length;$('#fxgo').textContent=!c?'Nothing fits, loosen one':ask?'Answer from '+(c===ALL.length?'all '+c:'these '+c):'Use '+(c===ALL.length?'all '+c:'these '+c);$('#fxgo').disabled=!c;$('#fxclr').style.visibility=n(W)?'':'hidden'}
- function make(){let m=$('#fxsh');if(!m){document.body.insertAdjacentHTML('beforeend','<div class="fsheet" id="fxsh" role="dialog" aria-modal="true" aria-label="Filters"><div class="fsscrim" data-fxx></div><div class="fspanel"><div class="fshd"><h3></h3><button class="sxx2" data-fxx aria-label="Close">'+I.x+'</button></div><div class="fsbody"></div><div class="fsft"><button class="btn ghost kclr" id="fxclr">Clear</button><button class="btn" id="fxgo"></button></div></div></div>');m=$('#fxsh');wire(m)}return m}
+  b.innerHTML=h;b.scrollTop=keep?y:0;const c=pool().length;$('#fxgo').textContent=!c?'Nothing fits, loosen one':ask?'Answer from '+(c===ALL.length?'all '+c:'these '+c):'Use '+(c===ALL.length?'all '+c:'these '+c);$('#fxgo').disabled=!c;$('#fxclr').disabled=!n(W)}
+ function make(){let m=$('#fxsh');if(!m){document.body.insertAdjacentHTML('beforeend','<div class="fsheet" id="fxsh" role="dialog" aria-modal="true" aria-label="Filters"><div class="fsscrim" data-fxx></div><div class="fspanel"><div class="fshd"><h3></h3><button class="sxx2" data-fxx aria-label="Close">'+I.x+'</button></div><div class="fsbody"></div><div class="fsft"><button class="btn ghost kclr" id="fxclr">Clear filters</button><button class="btn" id="fxgo"></button></div></div></div>');m=$('#fxsh');wire(m)}return m}
  function open(w){W=w;neg=0;nq='';make();draw();sheetOpen('fxsh')}
  /* on a wide screen the same sheet lives beside the page */
  function dock(w){const m=make();if(W!==w){neg=0;nq=''}W=w;draw(1);return m}
@@ -8832,7 +9014,7 @@ const FLOW=(()=>{
  function bar(){if(bT)return;bT=requestAnimationFrame(()=>{bT=0;const a=P[cur],h=a&&a.on()&&$(a.head),rh=railH();document.documentElement.style.setProperty('--rh',Math.round(rh)+'px');let on=false;$$('.view.on .con').forEach(c=>c.classList.toggle('stuck',scrollY>40&&c.getBoundingClientRect().top<=rh+9));if(cur==='occasions'&&h&&!ovOn()&&!dr.classList.contains('on')){const bx=$('#v-'+cur+' .rchips'),r=(bx&&bx.offsetParent?bx:h).getBoundingClientRect();on=r.bottom<rh-4||cur==='occasions'&&r.top<-160}
   if(on){$('.fbq span',FB).textContent=a.t();$('.fbq small',FB).textContent=a.c();$('.fbc span',FB).textContent=a.lab||'Clear all';FB.style.top=Math.round(rh)+'px'}FB.classList.toggle('on',!!on);FB.setAttribute('aria-hidden',!on)})}
  $('.fbc',FB).addEventListener('click',()=>clear(cur));$('.fbq',FB).addEventListener('click',()=>{const a=P[cur];if(!a)return;scrollTo({top:0,behavior:'instant'});const i=a.box&&$(a.box);if(i)i.focus({preventScroll:true})});
- function sync(v){const a=P[v],s=$('#v-'+v);if(!a||!s)return;const on=!!a.on();s.classList.toggle('has',on);if(v==='fragrances'||v==='layer')$(v==='layer'?'#lyreset':'#freset').style.display=on||a.chg()?'':'none';{const c=$('.con',s),i=c&&$('.qrow input',c);if(i)c.classList.toggle('typed',!!i.value.trim())}if(v==='ask'){$('#aknew').style.display=on?'':'none';FILT.sync();ABOUT.draw()}if(v==='compare')$('#cmreset').style.display=on?'':'none';if(on&&RES[v]&&v!=='occasions'){delete RES[v];rsm(v)}if(v==='occasions'&&cur===v){OH=on?location.hash.slice(1):'';if(!on)rsm(v)}bar()}
+ function sync(v){const a=P[v],s=$('#v-'+v);if(!a||!s)return;const on=!!a.on();s.classList.toggle('has',on);if(v==='fragrances'||v==='layer')$(v==='layer'?'#lyreset':'#freset').style.display=(v==='fragrances'?!!booted.frag&&!!(smartOn()&&(chipsT('sxu')||SS.q.trim())||fdq()||FS.tier||FS.season!=='all'):on||a.chg())?'':'none';{const c=$('.con',s),i=c&&$('.qrow input',c);if(i)c.classList.toggle('typed',!!i.value.trim())}if(v==='ask'){$('#aknew').style.display=on?'':'none';FILT.sync();ABOUT.draw()}if(v==='compare')$('#cmreset').style.display=on?'':'none';if(on&&RES[v]&&v!=='occasions'){delete RES[v];rsm(v)}if(v==='occasions'&&cur===v){OH=on?location.hash.slice(1):'';if(!on)rsm(v)}bar()}
  /* ---------- the search bar: suggestions open under an empty box, the arrow runs what is typed ---------- */
  function panel(v,on){const p=$('#v-'+v+' .conp');if(p){p.hidden=!on;p.parentNode.classList.toggle('open',!!on)}}
  $$('.con').forEach(c=>{const v=c.dataset.con,i=$('.qrow input',c),p=$('.conp',c);const set=()=>{c.classList.toggle('typed',!!i.value.trim());panel(v,document.activeElement===i&&!i.value.trim()&&!$('.clrall:not([style*=none])',c))};
@@ -8901,7 +9083,7 @@ const BR=(()=>{
  function chrome(on){const v=$('#v-origins'),c=chipsOf();v.classList.toggle('has',!!on);$('#bru').innerHTML=ONE.d?'':c.map(x=>'<button class="sxu" data-brx="'+x[0]+'">'+esc(x[1])+' <b>\u00d7</b></button>').join('');$('#brreset').style.display=!ONE.d&&(c.length||S.ans||S.miss)?'':'none';$('#brhome').hidden=!!ONE.d;$('#brone').hidden=!ONE.d}
  function home(){const R=list(),mx=metric()?top(S.sort):Math.max(1,...R.map(x=>x.n)),map=lay==='map';chrome(!!S.ans||!!S.miss);
   const cnt=t=>all().filter(d=>d.L.some(b=>(!t||b.tier===t)&&(!S.sea||SEA.can(b,S.sea))&&(!S.ctry||b.ctry===S.ctry)&&(!S.word||has(b,S.word))&&(!S.cat||b.h===S.cat)&&okS(b))&&(!S.tr||trait(d)===S.tr)).length;panel();
-  $('#brlay').innerHTML=[['','All'],['N','Niche'],['S','Designer'],['D','Dupe']].map(t=>'<button role="tab" class="'+(S.type===t[0]?'on':'')+'" aria-selected="'+(S.type===t[0])+'" data-brty="'+t[0]+'">'+(t[0]?'<i class="t-'+t[0]+'"></i>':'')+'<span>'+t[1]+'</span><small>'+cnt(t[0])+'</small></button>').join('');$('#brlay').style.display=map?'none':'';
+  $('#brlay').innerHTML=[['','All'],['N','Niche'],['S','Designer'],['D','Dupe']].map(t=>'<button role="tab" class="'+(S.type===t[0]?'on':'')+'" aria-selected="'+(S.type===t[0])+'" data-brty="'+t[0]+'">'+(t[0]?'<i class="t-'+t[0]+'"></i>':'')+'<span>'+t[1]+'</span><small>'+cnt(t[0])+'</small></button>').join('');$('#brlay').style.display=map?'none':'';$('#brcontrols').style.display=map?'none':'';
   $('#brans').innerHTML=(S.miss?'<div class="brm"><p>'+esc(S.miss)+'</p><button class="lyb" data-toask="'+esc(S.q)+'">Ask the whole vault instead</button></div>':'')+(S.ans&&!map?(l=>'<div class="bra"><h3>'+esc(l[0])+'</h3><p>'+esc(l[1])+'</p></div>')(line(R)):'');
   $('#brpick').style.display=map?'none':'';$('#brpick').innerHTML='<label class="onph">'+pk('Season','sea',[['','Any'],['Summer','Summer'],['Winter','Winter']],S.sea).slice(7)+pk('Group by','grp',[['tier','Type'],['ctry','Country'],['','None']].filter(o=>o[0]!=='tier'||!S.type),gb())+pk('Sort by','sort',[['az','A to Z'],['n','Most bottles']].concat(DM.map(d=>[d[0],d[1]])),S.sort);
   $('#brsum').innerHTML=map?'<span><b>'+new Set(all().map(d=>d.ctry)).size+'</b> countries</span>':'<span><b>'+R.length+'</b> '+(R.length===1?'brand':'brands')+'</span>'+(metric()||S.min?'<button class="lk3" data-brmin>'+(S.min?'Show single bottle brands':'Hide single bottle brands')+'</button>':'');
@@ -8926,18 +9108,28 @@ const BR=(()=>{
   const say=n===1?'One bottle, so '+lyShort(L[0])+' speaks for the whole brand.':(up.length?'Above your average for '+andL(up.map(w)):'Close to your average on most things')+(dn.length?(up.length?', and below it for ':', a little below on ')+w(dn[0]):'')+'.';
   const bl=(m?L.slice().sort((a,b)=>(P.asc?1:-1)*(dm(m)[4](a)-dm(m)[4](b))):L),cats=[...new Set(L.map(b=>b.h))],lines=FAM.filter(f=>f.brand===d.n),tops=L.filter(b=>b.ov||b.rank),best=n>1?[['l','Lasts longest'],['p','Projects most'],['c','Most compliments'],['v','Most versatile'],['heat','Best in the heat']].map(z=>[z[1],L.slice().sort((a,b)=>dm(z[0])[4](b)-dm(z[0])[4](a)||(a.ov||99)-(b.ov||99))[0]]):[];
   const aw={};best.forEach(z=>(aw[z[1].k]=aw[z[1].k]||[]).push(z[0]));
-  const tile=b=>'<div class="bc brb1" role="button" tabindex="0" data-brb="'+b.k+'" data-kid="'+b.k+'" aria-label="'+esc(b.name)+'">'+PX.pic(b)+'<span class="nm">'+esc(lyShort(b))+'</span>'+(m?'<strong>'+sv(m,dm(m)[4](b))+'</strong>':aw[b.k]?'<span class="brt1">'+aw[b.k].slice(0,2).join('<br>')+'</span>':'')+'<span class="bmk">'+SEA.ic(b.lv)+'<i class="t-'+b.tier+'"></i>'+(b.rank?EMB.em(b.rs[0],b.rank):b.ov?EMB.em('O',b.ov):'')+'</span></div>';
-  return '<button class="lk3 brk" data-brhome>All brands</button><div class="brh3"><span class="brl">'+(PX.logo(d.n)||'<b>'+esc(d.n)+'</b>')+'</span><div><h3>'+esc(d.n)+'</h3><p><i class="t-'+d.tier+'"></i>'+pl(n,TN[d.tier].toLowerCase()+' bottle')+' from '+esc(d.ctry)+'</p></div></div><p class="brs">'+esc(say)+'</p>'+
-   '<div class="brx2">'+(n>1?'<button data-kall="'+L.map(b=>b.k).join('~')+'">Compare its bottles</button>':'')+'<label>Against another brand<select data-brvs="'+d.s+'" aria-label="Compare with another brand"><option value="">Choose a brand</option>'+all().filter(x=>x!==d).sort((a,b)=>bk(a.n).localeCompare(bk(b.n))).map(x=>'<option value="'+x.s+'">'+esc(x.n)+'</option>').join('')+'</select></label><button data-brask="'+d.s+'">Ask about it</button>'+(all().filter(x=>x.ctry===d.ctry).length>1?'<button data-kg="org:'+L[0].k+'">More from '+esc(d.ctry)+'</button>':'')+'</div>'+
+  const IC={c:'<path d="M8 4v15M8 4L5 7M8 4l3 3M16 20V5M16 20l-3-3M16 20l3-3"/>',v:'<path d="M4 6l7 7M4 6v4M4 6h4M20 6l-7 7M20 6v4M20 6h-4M12 14v6"/>',a:'<path d="M4 5h16v11H10l-4 4v-4H4z"/>',o:'<path d="M6 21V4M6 5h11l-2.500 4L17 13H6"/>'},ico=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+IC[k]+'</svg>';
+  const go4='<svg class="gor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>',sec=(t,x,k)=>'<div class="bsh"><h4>'+t+'</h4>'+(x?'<small>'+x+'</small>':'')+'</div>';
+  const SEAS={S:'Summer',MS:'Mostly summer',A:'All season',MW:'Mostly winter',W:'Winter'},tile=b=>{const w=m?sv(m,dm(m)[4](b)):(aw[b.k]||[])[0];return '<div class="bcd'+(w?' has':'')+'" role="button" tabindex="0" data-brb="'+b.k+'" data-kid="'+b.k+'" aria-label="'+esc(b.name)+'"><span class="bca">'+(w?esc(w):'&nbsp;')+'</span>'+PX.big(b)+'<b class="bcn">'+esc(lyShort(b))+'</b><p class="bcs">'+esc(String(b.pf&&b.pf.E||b.sum||'').replace(/\.$/,'').replace(/^./,c=>c.toUpperCase()))+'</p><span class="bcm"><span>'+SEA.ic(b.lv)+(SEAS[b.lv]||b.lv)+'</span>'+(b.rank?EMB.em(b.rs[0],b.rank):b.ov?EMB.em('O',b.ov):'')+'</span></div>'};
+  const inl=new Set(lines.flatMap(f=>f.L.map(b=>b.k))),rest=bl.filter(b=>!inl.has(b.k)),grid=A=>'<div class="bcg'+(A.length===1&&n===1?' solo':'')+'" style="--n:'+A.length+'">'+A.map(tile).join('')+'</div>';
+  const shelf4=!m&&lines.length&&(rest.length||lines.length>1)?'<div class="bshv">'+lines.map(f=>'<div class="bshg" style="--n:'+f.L.length+'"><button class="bln" data-brfam="'+f.id+'"><b>The '+esc(f.n.replace(/ line$/i,''))+' line</b><small>'+f.L.length+'</small>'+go4+'</button>'+grid(bl.filter(b=>f.L.some(x=>x.k===b.k)))+'</div>').join('')+(rest.length?'<div class="bshg" style="--n:'+rest.length+'"><div class="bln t"><b>'+(rest.length>1?'The others':'And one more')+'</b>'+(rest.length>1?'<small>'+rest.length+'</small>':'')+'</div>'+grid(rest)+'</div>':'')+'</div>':grid(bl);
+  /* how far each thing sits from his usual bottle, most above first */
+  const DF=DM.slice(1).map(z=>{const v=avg(L,z[0]),a=avg(ALL,z[0]);return{z:z,v:v,d:(v-a)*100/top(z[0])}}).sort((x,y)=>y.d-x.d),mx=Math.max(26,...DF.map(x=>Math.abs(x.d)));
+  const diff='<div class="bdf"><div class="bdh"><span></span><div><em>Less</em><em>Your average</em><em>More</em></div><span></span></div>'+DF.map(x=>{const w=Math.abs(x.d)/mx*50,flat=Math.abs(x.d)<2.5;return '<div class="bdr'+(flat?' eq':x.d>0?' up':' dn')+'"><span>'+x.z[1]+'</span><div><u style="'+(x.d>0?'left:50%':'right:50%')+';width:'+Math.max(1.2,w).toFixed(1)+'%"></u></div><strong>'+sv(x.z[0],x.v)+'</strong></div>'}).join('')+'</div>';
+  const sit=cats.map(c=>{const A=L.filter(b=>b.h===c);return '<button class="bst" data-kg="cab:'+c+'"><i class="bno">'+c+'</i><span><b>'+esc(H(c).name)+'</b><small>'+esc(A.length>2?A.length+' bottles':A.map(lyShort).join(', '))+'</small></span>'+go4+'</button>'}).join('');
+  const crown=tops.slice().sort((a,b)=>(a.ov||99)-(b.ov||99)).map(b=>'<button class="bst" data-kg="top:'+b.k+'"><i class="bem">'+(b.ov?EMB.em('O',b.ov):EMB.em(b.rs[0],b.rank))+'</i><span><b>'+esc(lyShort(b))+'</b><small>'+(b.ov?'Number '+b.ov+' overall'+(b.rank?', '+b.rank+' in '+String(b.rs||b.season).toLowerCase():''):'Number '+b.rank+' in '+String(b.rs||b.season).toLowerCase())+'</small></span>'+go4+'</button>').join('');
+  const peers=all().filter(x=>x.ctry===d.ctry).length-1;
+  return '<button class="lk3 brk" data-brhome>All brands</button><div class="brh3"><span class="brl">'+(PX.logo(d.n)||'<b>'+esc(d.n)+'</b>')+'</span><div><h3>'+esc(d.n)+'</h3><p><i class="t-'+d.tier+'"></i>'+pl(n,TN[d.tier].toLowerCase()+' bottle')+' from '+esc(d.ctry)+'</p></div><p class="brsay">'+esc(say)+'</p></div>'+
+   '<div class="btl">'+(n>1?'<button data-kall="'+L.map(b=>b.k).join('~')+'">'+ico('c')+'<span>Compare</span></button>':'')+'<label>'+ico('v')+'<span>Versus</span><select data-brvs="'+d.s+'" aria-label="Compare with another brand"><option value="">Choose a brand</option>'+all().filter(x=>x!==d).sort((a,b)=>bk(a.n).localeCompare(bk(b.n))).map(x=>'<option value="'+x.s+'">'+esc(x.n)+'</option>').join('')+'</select></label><button data-brask="'+d.s+'">'+ico('a')+'<span>Ask</span></button>'+(peers?'<button data-brctry="'+esc(d.ctry)+'">'+ico('o')+'<span>'+esc(({'United Arab Emirates':'UAE','United States':'USA','United Kingdom':'UK'})[d.ctry]||d.ctry)+'</span></button>':'')+'</div>'+
    (m&&n>1?'<div class="bra"><h3>'+esc(lyShort(bl[0])+' '+dm(m)[P.asc?3:2])+'</h3><p>'+esc(said(m,dm(m)[4](bl[0])).replace(/^./,c=>c.toUpperCase())+', out of your '+n+' from '+d.n+'.')+'</p></div>':'')+
-   '<h4 class="brg">'+(m?'Its bottles by '+lc(dm(m)[1]):'Its bottles')+'</h4><div class="fres cards"><div class="fgrid">'+bl.map(tile).join('')+'</div></div>'+
-   (lines.length?'<h4 class="brg">Its lines</h4><div class="brp">'+lines.map(f=>'<button data-brfam="'+f.id+'">'+esc(f.n)+'<small>'+f.L.length+'</small></button>').join('')+'</div>':'')+
-   '<div class="br2"><section class="brcd"><h4>How it performs</h4><div class="brbs">'+barsH([d])+'</div><p class="brn">The thin line is the average of all '+ALL.length+' bottles.</p></section><section class="brcd"><h4>Where it lives in the cabinet</h4><div class="brp">'+cats.map(c=>'<button data-kg="cab:'+c+'">'+esc(H(c).name)+'<small>'+L.filter(b=>b.h===c).length+'</small></button>').join('')+'</div>'+(tops.length?'<h4>In the Top 10</h4><div class="brp">'+tops.map(b=>'<button data-kg="top:'+b.k+'">'+esc(lyShort(b))+'<small>'+(b.ov?b.ov+' overall':b.rank+' '+String(b.rs||b.season).toLowerCase())+'</small></button>').join('')+'</div>':'')+'</section></div>'}
+   sec(n===1?'The one you own':m?'Ranked by '+lc(dm(m)[1]):'What you own',n>1?n+' bottles':'')+shelf4+
+   '<div class="br2 b94"><section>'+sec('What sets it apart',n>1?'average of '+n:'')+'<div class="brcd">'+diff+'</div></section><section>'+sec('Where to find '+(n>1?'them':'it'))+'<div class="brcd bsl">'+sit+(crown?'<h5>In your Top 10</h5>'+crown:'')+'</div></section></div>'}
  /* ---- brand against brand ---- */
  function versus(D){const W=['l','p','c','v','heat','val'],win=D.map(()=>[]),tie=[];W.forEach(k=>{const V=D.map(d=>avg(d.L,k)),t=Math.max(...V),i=V.indexOf(t),o=Math.max(...V.filter((_,j)=>j!==i));if(t-o<(k==='l'?.4:.25))tie.push(lc(dm(k)[1]));else win[i].push(lc(dm(k)[1]))});const mx=Math.max(...win.map(w=>w.length)),ld=win.map((w,i)=>w.length===mx?i:-1).filter(i=>i>=0),N=D.reduce((a,d)=>a+d.L.length,0);
   const head=mx&&ld.length===1?D[ld[0]].n+' comes out ahead':'Too close to call',say=win.map((w,i)=>w.length?D[i].n+' leads on '+andL(w)+'.':'').filter(Boolean).join(' ')+(tie.length?' '+(tie.length>1?'They are level on ':'Level on ')+andL(tie)+'.':'')+(D.some(d=>d.L.length===1)?' '+andL(D.filter(d=>d.L.length===1).map(d=>d.n))+(D.filter(d=>d.L.length===1).length>1?' rest':' rests')+' on a single bottle, so take that side lightly.':'');
   return '<button class="lk3 brk" data-brhome>All brands</button><div class="brvh">'+D.map((d,i)=>'<button data-brgo="'+d.s+'" class="c'+i+'"><span class="brl">'+PX.logo(d.n)+'</span><b>'+esc(d.n)+'</b><small>'+pl(d.L.length,'bottle')+'</small></button>').join('')+'</div><div class="bra"><h3>'+esc(head)+'</h3><p>'+esc(say)+'</p></div><div class="brbs vs">'+barsH(D)+'</div><div class="brx">'+(N<=16?'<button class="btn" data-kall="'+D.flatMap(d=>d.L.map(b=>b.k)).join('~')+'">Put all '+N+' bottles head to head</button>':'')+(D.length<4?'<label class="brv"><select data-brvs="'+D.map(d=>d.s).join('~')+'" aria-label="Add another brand"><option value="">Add another brand</option>'+all().filter(x=>!D.includes(x)).sort((a,b)=>bk(a.n).localeCompare(bk(b.n))).map(x=>'<option value="'+x.s+'">'+esc(x.n)+'</option>').join('')+'</select></label>':'')+'</div><div class="br2">'+D.map(d=>'<section><h4>'+esc(d.n)+'</h4><div class="brws">'+d.L.slice(0,4).map(b=>bot(b)).join('')+'</div></section>').join('')+'</div>'}
  function enter(h){const p=String(h||'').split('/')[1];const D=p?p.split('~').map(by).filter(Boolean).slice(0,4):[];ONE.d=D.length?D.map(d=>d.s).join('~'):'';if(!D.length){ONE.q='';home()}else{chrome(1);$('#brone').innerHTML=D.length===1?one(D[0]):versus(D)}}
+ document.addEventListener('click',e=>{const x=e.target.closest&&e.target.closest('[data-brctry]');if(x){NAV.mark();run(x.dataset.brctry)}});
  const go=s=>{NAV.mark();NAV.leave();const h='origins/'+s;if(location.hash.slice(1)===h)enter(h);else location.hash=h};
  function reset(){S=DEF();ONE.q='';const i=$('#brq');i.value='';i.dispatchEvent(new Event('input'));if(ONE.d)location.hash='origins';else home()}
  function run(t){t=String(t||'').trim();if(!t){reset();return}const P=parse(t),i=$('#brq');i.value=t;i.blur();
@@ -9622,7 +9814,7 @@ const GOALV=(()=>{
  const meters=(ps,vs)=>'<div class="gomt">'+ps.map((z,i)=>'<div><span>'+pic(z)+esc(pn(z))+'</span><s><i style="width:'+vs[i]+'%"></i></s><b>'+vs[i]+'</b></div>').join('')+'</div>';
  /* the card for one layer, the same on every page */
  function hero(r,o){o=o||{};const A=r.plan.first,B=r.plan.second,G=GOAL.grp(o.c,o.g)||OCC.T.find(z=>z.id===o.g),sm=GOAL.smell(r,o.c),v=r.s;return '<article class="ocpk goh'+(o.win?' win':'')+'" data-kid="'+id(r)+'"><button class="ocim duoim" data-kg="lay:'+id(r)+'+'+r.plan.n1+'+'+r.plan.n2+'" aria-label="'+esc(say(r))+', open in Layer">'+PX.duo(A,B)+'</button><div class="ocin"><div class="ock"><span class="lbd">'+LA+esc(o.t||'Best layer')+'</span>'+OCC.ring(v)+'</div><b class="ocnm">'+esc(say(r))+'</b><small class="occ1">'+[seaT(r),o.sub?esc(o.sub):''].filter(Boolean).join(' \u00b7 ')+'</small></div>'+
-  '<div class="ocf"><span><b>'+r.plan.n1+'</b> '+esc(lyShort(A))+' first</span><span><b>'+r.plan.n2+'</b> '+esc(lyShort(B))+' on top</span><span><b>'+pname(r.mix.p).replace(/^./,c=>c.toUpperCase())+'</b></span></div>'+
+  '<div class="ocf ocf2"><span><b>'+r.plan.n1+(r.plan.n1===1?' spray':' sprays')+'</b> '+esc(lyShort(A))+', first</span><span><b>'+r.plan.n2+(r.plan.n2===1?' spray':' sprays')+'</b> '+esc(lyShort(B))+', on top</span><span><b>'+pname(r.mix.p).replace(/^./,c=>c.toUpperCase())+'</b></span></div>'+
   (o.ps&&o.ps.length>1?meters(o.ps,r.vs):'')+'<div class="ly2"><div><b>Smells like</b><span>'+esc(sm.t)+'</span></div><div><b>Why here</b><span>'+esc(GOAL.why(r,o.c,o.g,o.x,o.k&&!o.k.includes('+')?o.k:''))+'</span></div><div><b>Late on</b><span>'+esc(GOAL.late(r))+'</span></div></div>'+(o.acts===undefined?'<div class="goac"><button class="btn" data-kg="lay:'+id(r)+'+'+r.plan.n1+'+'+r.plan.n2+'">Open in Layer</button>'+(o.alt||'')+'</div>':o.acts)+'</article>'}
  const rowH=(r,i,o)=>'<div class="ocr lay" data-kid="'+id(r)+'" role="button" tabindex="0" '+(o&&o.at||'data-goi="'+i+'"')+'>'+PX.duo(r.plan.first,r.plan.second)+'<div class="ocx"><b>'+esc(say(r))+'</b><small>'+(r.se?SEA.ic(r.se):'')+r.plan.n1+' and '+r.plan.n2+' sprays, '+pname(r.mix.p).toLowerCase()+'</small><p>'+esc(GOAL.smell(r).t)+'</p></div>'+OCC.ring(r.s)+'</div>';
  /* ---- the groups as tiles, in the same language as Occasions. Neighbours belong together ---- */
